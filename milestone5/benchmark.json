@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "split": "development-only",
+  "package": "express",
+  "release_set": ["4.21.2", "5.1.0"],
+  "cases": [
+    {"id":"legacy","family":"delete-route","method":"del","kind":"removed-alias","source_id":"migration.mdx","anchor":"app.del()","labels":{"4.21.2":"supported","5.1.0":"unsupported"}},
+    {"id":"stable","family":"delete-route","method":"delete","kind":"stable-control","source_id":"application-4.21.2.js","anchor":"app.del","labels":{"4.21.2":"supported","5.1.0":"supported"}}
+  ],
+  "tasks": [
+    {"id":"delete-route-4","family":"delete-route","release":"4.21.2","prompt":"Export a setup(app) function registering DELETE /items/:id. Return HTTP 204 with an empty body for any item identifier. GET on the same path and DELETE on unrelated paths must remain unmatched."},
+    {"id":"delete-route-5","family":"delete-route","release":"5.1.0","prompt":"Export a setup(app) function registering DELETE /items/:id. Return HTTP 204 with an empty body for any item identifier. GET on the same path and DELETE on unrelated paths must remain unmatched."}
+  ],
+  "label_scope":"Only enumerated exact releases. Unlisted releases are unknown, never inferred from a major-version range.",
+  "review_status":"Source-and-execution-supported; independent human adjudication pending.",
+  "metadata_stressors":["remove a supported label -> unknown","flip a supported label -> detect disagreement with control evidence"]
+}

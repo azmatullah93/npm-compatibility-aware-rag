@@ -1,0 +1,4 @@
+sources/* -text
+*.json -text
+locks/* -text
+run_controls.cjs -text

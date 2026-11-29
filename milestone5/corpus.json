@@ -1,0 +1,38 @@
+[
+  {
+    "id": "legacy-alias",
+    "source_id": "application-4.21.2.js",
+    "first_line": 527,
+    "last_line": 529,
+    "document_release": "4.21.2",
+    "text": "// del -> delete alias\n\napp.del = deprecate.function(app.delete, 'app.del: Use app.delete instead');\n",
+    "text_sha256": "0033d81e17dcd71695e5c1a750d24e969bb6884eb2f6a5084dfcb6b6a64e3baf"
+  },
+  {
+    "id": "verbs-v4",
+    "source_id": "application-4.21.2.js",
+    "first_line": 485,
+    "last_line": 503,
+    "document_release": "4.21.2",
+    "text": "/**\n * Delegate `.VERB(...)` calls to `router.VERB(...)`.\n */\n\nmethods.forEach(function(method){\n  app[method] = function(path){\n    if (method === 'get' && arguments.length === 1) {\n      // app.get(setting)\n      return this.set(path);\n    }\n\n    this.lazyrouter();\n\n    var route = this._router.route(path);\n    route[method].apply(route, slice.call(arguments, 1));\n    return this;\n  };\n});\n\n",
+    "text_sha256": "65c27bbea54da45cd6a4bea749b6b27dbc3ffa5c5222ebdb6ec22c53180ce6e2"
+  },
+  {
+    "id": "verbs-v5",
+    "source_id": "application-5.1.0.js",
+    "first_line": 467,
+    "last_line": 482,
+    "document_release": "5.1.0",
+    "text": "/**\n * Delegate `.VERB(...)` calls to `router.VERB(...)`.\n */\n\nmethods.forEach(function (method) {\n  app[method] = function (path) {\n    if (method === 'get' && arguments.length === 1) {\n      // app.get(setting)\n      return this.set(path);\n    }\n\n    var route = this.route(path);\n    route[method].apply(route, slice.call(arguments, 1));\n    return this;\n  };\n});\n",
+    "text_sha256": "981c33a0b9d308f41f4b8ac620214b2859b5a7ac60e9bc5954478569584e53e2"
+  },
+  {
+    "id": "migration-del",
+    "source_id": "migration.mdx",
+    "first_line": 37,
+    "last_line": 56,
+    "document_release": null,
+    "text": "### app.del()\n\nExpress 5 no longer supports the `app.del()` function. If you use this function, an error is thrown. For registering HTTP DELETE routes, use the `app.delete()` function instead.\n\nInitially, `del` was used instead of `delete`, because `delete` is a reserved keyword in JavaScript. However, as of ECMAScript 6, `delete` and other reserved keywords can legally be used as property names.\n\n#### How to update\n\nYou can automatically update your code by running the following command:\n\n<PackageManagerCommand command=\"npx codemod@latest @expressjs/route-del-to-delete\" />\n\nOr you can update your code manually:\n\n```diff\n-app.del('/user/:id', (req, res) => {\n+app.delete('/user/:id', (req, res) => {\n   res.send(`DELETE /user/${req.params.id}`);\n });\n```\n",
+    "text_sha256": "96ab2d196f6fe37789ca49b1f9f0557492dd0037d527e2048a05432612745d59"
+  }
+]

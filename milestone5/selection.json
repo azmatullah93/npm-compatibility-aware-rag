@@ -1,0 +1,19 @@
+{
+  "status": "development-frame-not-population-sample",
+  "decision_date": "2026-11-29",
+  "rules": [
+    "Enumerate candidates by ecosystem role before observing model outcomes.",
+    "Require exact installable releases, official version history, redistributable documentation, and observable behavior.",
+    "For expansion choose adjacent stable majors with a documented migration; earliest stable release after boundary and latest patch before boundary as of a frozen cutoff; include a within-major patch control.",
+    "Record exclusions and unresolved eligibility, never silently replace tasks after model failures.",
+    "Development slice deliberately reuses installed pilot releases; it is an exception to the prospective expansion release rule."
+  ],
+  "candidates": [
+    {"package":"express","role":"HTTP server","decision":"development slice","releases":["4.21.2","5.1.0"],"reason":"Existing exact installs; removed alias and stable replacement permit HTTP controls. Not independent of pilot selection."},
+    {"package":"mongoose","role":"database ODM","decision":"deferred","reason":"Require database-backed persistence controls before admission."},
+    {"package":"react-router","role":"client routing","decision":"pending eligibility","reason":"Requires browser harness and historical documentation audit."},
+    {"package":"axios","role":"HTTP client","decision":"pending eligibility","reason":"Requires migration and local-server behavior audit."},
+    {"package":"date-fns","role":"date utilities","decision":"pending eligibility","reason":"Requires timezone-explicit oracle and historical source audit."},
+    {"package":"zod","role":"schema validation","decision":"pending eligibility","reason":"Requires error-shape and parsing migration audit."}
+  ]
+}

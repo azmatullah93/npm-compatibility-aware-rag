@@ -1,0 +1,269 @@
+{
+  "kind": "trusted-control-validation-not-model-results",
+  "timestamp": "2026-11-29T15:15:58.972Z",
+  "node": "v24.20.0",
+  "platform": "win32",
+  "runner_sha256": "24013145599cb0c8abed81c0ee09b014ad8ea0addb65b57159511ade7c385c05",
+  "releases": [
+    {
+      "version": "4.21.2",
+      "lock_sha256": "5064bcc7a074b4b7db74edafc30dcc18e0dbd0ee625a1797930624c78b7501e0",
+      "application_sha256": "5901b32f609ba349351bf7406dbdc0c4c57b77ce6f7215ea67ccca5ac2a28e88"
+    },
+    {
+      "version": "5.1.0",
+      "lock_sha256": "80686ec5ef15feb7f22feaa4848b4c2c5fd085a55a04da1bc512b06ef81de978",
+      "application_sha256": "f907fbf24306e0a5ed9d526c7804903d556b51e91c295e6ec65842a8343c9644"
+    }
+  ],
+  "rows": [
+    {
+      "id": "legacy",
+      "version": "4.21.2",
+      "method": "del",
+      "expected": "PASS",
+      "status": "PASS",
+      "observations": [
+        {
+          "verb": "DELETE",
+          "url": "/items/7",
+          "expected": 204,
+          "observed": 204
+        },
+        {
+          "verb": "DELETE",
+          "url": "/items/abc",
+          "expected": 204,
+          "observed": 204
+        },
+        {
+          "verb": "GET",
+          "url": "/items/7",
+          "expected": 404,
+          "observed": 404
+        },
+        {
+          "verb": "DELETE",
+          "url": "/other",
+          "expected": 404,
+          "observed": 404
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "stable",
+      "version": "4.21.2",
+      "method": "delete",
+      "expected": "PASS",
+      "status": "PASS",
+      "observations": [
+        {
+          "verb": "DELETE",
+          "url": "/items/7",
+          "expected": 204,
+          "observed": 204
+        },
+        {
+          "verb": "DELETE",
+          "url": "/items/abc",
+          "expected": 204,
+          "observed": 204
+        },
+        {
+          "verb": "GET",
+          "url": "/items/7",
+          "expected": 404,
+          "observed": 404
+        },
+        {
+          "verb": "DELETE",
+          "url": "/other",
+          "expected": 404,
+          "observed": 404
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "wrong-status",
+      "version": "4.21.2",
+      "method": "delete",
+      "expected": "ASSERTION_FAILURE",
+      "status": "ASSERTION_FAILURE",
+      "observations": [
+        {
+          "verb": "DELETE",
+          "url": "/items/7",
+          "expected": 204,
+          "observed": 200
+        },
+        {
+          "verb": "DELETE",
+          "url": "/items/abc",
+          "expected": 204,
+          "observed": 200
+        },
+        {
+          "verb": "GET",
+          "url": "/items/7",
+          "expected": 404,
+          "observed": 404
+        },
+        {
+          "verb": "DELETE",
+          "url": "/other",
+          "expected": 404,
+          "observed": 404
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "wrong-verb",
+      "version": "4.21.2",
+      "method": "get",
+      "expected": "ASSERTION_FAILURE",
+      "status": "ASSERTION_FAILURE",
+      "observations": [
+        {
+          "verb": "DELETE",
+          "url": "/items/7",
+          "expected": 204,
+          "observed": 404
+        },
+        {
+          "verb": "DELETE",
+          "url": "/items/abc",
+          "expected": 204,
+          "observed": 404
+        },
+        {
+          "verb": "GET",
+          "url": "/items/7",
+          "expected": 404,
+          "observed": 204
+        },
+        {
+          "verb": "DELETE",
+          "url": "/other",
+          "expected": 404,
+          "observed": 404
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "legacy",
+      "version": "5.1.0",
+      "method": "del",
+      "expected": "API_UNAVAILABLE",
+      "status": "API_UNAVAILABLE",
+      "error": "app[method] is not a function",
+      "matched": true
+    },
+    {
+      "id": "stable",
+      "version": "5.1.0",
+      "method": "delete",
+      "expected": "PASS",
+      "status": "PASS",
+      "observations": [
+        {
+          "verb": "DELETE",
+          "url": "/items/7",
+          "expected": 204,
+          "observed": 204
+        },
+        {
+          "verb": "DELETE",
+          "url": "/items/abc",
+          "expected": 204,
+          "observed": 204
+        },
+        {
+          "verb": "GET",
+          "url": "/items/7",
+          "expected": 404,
+          "observed": 404
+        },
+        {
+          "verb": "DELETE",
+          "url": "/other",
+          "expected": 404,
+          "observed": 404
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "wrong-status",
+      "version": "5.1.0",
+      "method": "delete",
+      "expected": "ASSERTION_FAILURE",
+      "status": "ASSERTION_FAILURE",
+      "observations": [
+        {
+          "verb": "DELETE",
+          "url": "/items/7",
+          "expected": 204,
+          "observed": 200
+        },
+        {
+          "verb": "DELETE",
+          "url": "/items/abc",
+          "expected": 204,
+          "observed": 200
+        },
+        {
+          "verb": "GET",
+          "url": "/items/7",
+          "expected": 404,
+          "observed": 404
+        },
+        {
+          "verb": "DELETE",
+          "url": "/other",
+          "expected": 404,
+          "observed": 404
+        }
+      ],
+      "matched": true
+    },
+    {
+      "id": "wrong-verb",
+      "version": "5.1.0",
+      "method": "get",
+      "expected": "ASSERTION_FAILURE",
+      "status": "ASSERTION_FAILURE",
+      "observations": [
+        {
+          "verb": "DELETE",
+          "url": "/items/7",
+          "expected": 204,
+          "observed": 404
+        },
+        {
+          "verb": "DELETE",
+          "url": "/items/abc",
+          "expected": 204,
+          "observed": 404
+        },
+        {
+          "verb": "GET",
+          "url": "/items/7",
+          "expected": 404,
+          "observed": 204
+        },
+        {
+          "verb": "DELETE",
+          "url": "/other",
+          "expected": 404,
+          "observed": 404
+        }
+      ],
+      "matched": true
+    }
+  ],
+  "passed": true
+}
