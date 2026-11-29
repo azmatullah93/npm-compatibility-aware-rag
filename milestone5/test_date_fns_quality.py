@@ -25,6 +25,13 @@ class DateFnsQuality(unittest.TestCase):
 
     def test_evidence(self): self.assertEqual(validation.validate(self.root)['controls_matched'],36)
 
+    def test_live_report_is_validated_instead_of_archive(self):
+        report = json.loads((self.root/'control-results.json').read_text())
+        report['runs'].pop()
+        live = self.root/'live.json'
+        live.write_text(json.dumps(report))
+        with self.assertRaises(AssertionError): validation.validate(self.root, report_path=live)
+
     def test_corrupt_doc(self):
         with (self.root/'snapshots/2.0.0/docs/upgradeGuide.md').open('a') as f: f.write('changed')
         with self.assertRaises(AssertionError): validation.validate(self.root)

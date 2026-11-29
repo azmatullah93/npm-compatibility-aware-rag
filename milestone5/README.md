@@ -4,6 +4,28 @@ This directory starts a separate benchmark at pilot commit
 `e5c8f70e79636aac937d05406ac93d95363a6cb8`. It does not complete or modify
 the frozen Milestone 4 five-condition experiment. No model API was called.
 
+## Automated reproducibility checks
+
+`.github/workflows/milestone5.yml` runs on Milestone 5 branch pushes, relevant pull
+requests, and manual dispatch. Linux (Ubuntu 24.04) and Windows Server 2022 jobs use
+Node 22.16.0 and Python 3.12. Each validates frozen evidence, runs quality-gate unit
+tests, then uses `npm ci --ignore-scripts --no-audit --no-fund` for all five exact
+releases in disposable workspaces. There are no model endpoints or model secrets.
+
+`python milestone5/ci.py --output NEW_OUTPUT_DIRECTORY` reproduces the live-check
+stage locally. The directory must not already exist. It runs 8 Express and 36
+date-fns controls and validates the newly produced reports with the same evidence
+gates; it does not substitute the archived success reports. Historical observations,
+source snapshots and lockfiles are not overwritten. The validators also retain
+their default offline mode, and tests verify that a malformed live report fails
+even when the archived report passes.
+
+Each job uploads `express-live.json`, `date-fns-live.json`, environment metadata,
+validation summary and installation/execution logs for 30 days, including available
+logs on failure. Download artifacts for durable research archiving. A successful
+workflow validates these trusted controls on that commit and environment; it is
+not a model experiment, independent human adjudication, or a full benchmark claim.
+
 ## Second development slice (2026-11-29)
 
 The initial Express slice was reviewed and committed as `f187949`.

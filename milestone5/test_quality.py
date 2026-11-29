@@ -22,6 +22,13 @@ class QualityGates(unittest.TestCase):
     def test_real_evidence(self):
         self.assertEqual(validate(self.root)['controls_matched'], 8)
 
+    def test_live_report_is_validated_instead_of_archive(self):
+        report = json.loads((self.root/'control-results.json').read_text())
+        report['rows'].pop()
+        live = self.root/'live.json'
+        live.write_text(json.dumps(report))
+        with self.assertRaises(AssertionError): validate(self.root, report_path=live)
+
     def test_missing_metadata_is_unknown(self):
         case = {'labels': {'4.21.2': 'supported'}}
         self.assertEqual(compatibility(case, '5.1.0'), 'unknown')

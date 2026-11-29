@@ -17,11 +17,11 @@ def expected_status(case, version):
     if case == 'parse-iso' and version == '1.30.1': return 'API_UNAVAILABLE'
     return 'PASS'
 
-def validate(root=ROOT):
+def validate(root=ROOT, report_path=None):
     if not __debug__: raise RuntimeError('Do not run with python -O')
     source = read(root,'provenance.json')
     bench = read(root,'benchmark.json')
-    report = read(root,'control-results.json')
+    report = json.loads(Path(report_path).read_text(encoding='utf-8')) if report_path else read(root,'control-results.json')
     corpus = read(root,'corpus.json')
     assert bench['split'] == 'development-only' and bench['releases'] == VERSIONS
     frame = source['stable_v1_v2_publication_frame']

@@ -1,0 +1,48 @@
+name: Milestone 5 reproducibility
+
+on:
+  push:
+    branches: ['research/milestone5-vertical-slice']
+    paths: ['milestone5/**', '.github/workflows/milestone5.yml']
+  pull_request:
+    paths: ['milestone5/**', '.github/workflows/milestone5.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Milestone 5 (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate frozen evidence
+        run: python milestone5/validate_all.py
+      - name: Test benchmark quality gates
+        run: python -m unittest discover -s milestone5 -p "test_*.py" -v
+      - name: Fresh locked installs and live control validation
+        run: python milestone5/ci.py --output ci-results
+      - name: Confirm tracked research files are unchanged
+        run: git diff --exit-code
+      - name: Preserve observations and installation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: milestone5-${{ matrix.os }}-${{ github.sha }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 30

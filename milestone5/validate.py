@@ -11,12 +11,12 @@ def digest(path):
 def compatibility(case, version):
     return case['labels'].get(version, 'unknown')
 
-def validate(root=ROOT):
+def validate(root=ROOT, report_path=None):
     if not __debug__:
         raise RuntimeError('Do not disable validation with python -O')
     benchmark = json.loads((root / 'benchmark.json').read_text())
     provenance = json.loads((root / 'provenance.json').read_text())
-    evidence = json.loads((root / 'control-results.json').read_text())
+    evidence = json.loads((Path(report_path) if report_path else root / 'control-results.json').read_text())
     assert benchmark['split'] == 'development-only'
     assert benchmark['release_set'] == ['4.21.2', '5.1.0']
     sources = {s['id']: s for s in provenance}
