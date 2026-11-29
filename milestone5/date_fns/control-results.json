@@ -1,0 +1,2855 @@
+{
+  "kind": "trusted-control-validation-not-model-results",
+  "timestamp": "2026-11-29T15:28:45.898Z",
+  "node": "v24.20.0",
+  "platform": "win32",
+  "runner_sha256": "7d0ede37ec94e78b088d38760d1c6857cc42c50bd2f27065bec582576e143909",
+  "benchmark_sha256": "c3bb995e3d25a648f5cac74c6be3c33b0429315825d6f7996149fe760850f463",
+  "runs": [
+    {
+      "timezone": "UTC",
+      "resolved_timezone": "UTC",
+      "releases": [
+        {
+          "version": "1.30.1",
+          "lock_sha256": "a1a6d1a1596c0094316c03b46fadfefccc064559e1022b72223b2ed186c60c4e",
+          "integrity": "sha512-hBSVCvSmWC+QypYObzwGOd9wqdDpOt+0wl0KbU+R+uuZBS1jN8VsD1ss3irQDknRj5NvxiTF6oj/nDRnN/UQNw=="
+        },
+        {
+          "version": "2.0.0",
+          "lock_sha256": "1d97ed49eea6e9976ea2e6322b864e190810e2c5f0c5bf1524b22e07b64201ba",
+          "integrity": "sha512-nGZDA64Ktq5uTWV4LEH3qX+foV4AguT5qxwRlJDzJtf57d4xLNwtwrfb7SzKCoikoae8Bvxf0zdaEG/xWssp/w=="
+        },
+        {
+          "version": "2.0.1",
+          "lock_sha256": "dc7db306a8f0cc6121f4859f17bc3fea9c3db23c16845994e83b27e8a8c968d4",
+          "integrity": "sha512-C14oTzTZy8DH1Eq8N78owrCWvf3+cnJw88BTK/N3DYWVxDJuJzPaNdplzYxDYuuXXGvqBcO4Vy5SOrwAooXSWw=="
+        }
+      ],
+      "rows": [
+        {
+          "id": "legacy-string",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "actual": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "actual": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "date-object",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "parse-iso",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "API_UNAVAILABLE",
+          "status": "API_UNAVAILABLE",
+          "observations": [],
+          "matched": true
+        },
+        {
+          "id": "invalid-date",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "INVALID_DATE",
+          "status": "INVALID_DATE",
+          "observations": [
+            {
+              "invalid": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "offset-mutant",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                2,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                1,
+                2,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                10,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "noop-mutant",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                28,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2019,
+                12,
+                31,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                8,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "legacy-string",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "INVALID_DATE",
+          "status": "INVALID_DATE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "date-object",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "parse-iso",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "actual": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "actual": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "invalid-date",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "INVALID_DATE",
+          "status": "INVALID_DATE",
+          "observations": [
+            {
+              "invalid": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "offset-mutant",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                2,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                1,
+                2,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                10,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "noop-mutant",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                28,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2019,
+                12,
+                31,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                8,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "legacy-string",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "INVALID_DATE",
+          "status": "INVALID_DATE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "date-object",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "parse-iso",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "actual": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "actual": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "invalid-date",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "INVALID_DATE",
+          "status": "INVALID_DATE",
+          "observations": [
+            {
+              "invalid": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "offset-mutant",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                2,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                1,
+                2,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                10,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "noop-mutant",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                28,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2019,
+                12,
+                31,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                8,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        }
+      ],
+      "stderr": "Starting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n"
+    },
+    {
+      "timezone": "America/New_York",
+      "resolved_timezone": "America/New_York",
+      "releases": [
+        {
+          "version": "1.30.1",
+          "lock_sha256": "a1a6d1a1596c0094316c03b46fadfefccc064559e1022b72223b2ed186c60c4e",
+          "integrity": "sha512-hBSVCvSmWC+QypYObzwGOd9wqdDpOt+0wl0KbU+R+uuZBS1jN8VsD1ss3irQDknRj5NvxiTF6oj/nDRnN/UQNw=="
+        },
+        {
+          "version": "2.0.0",
+          "lock_sha256": "1d97ed49eea6e9976ea2e6322b864e190810e2c5f0c5bf1524b22e07b64201ba",
+          "integrity": "sha512-nGZDA64Ktq5uTWV4LEH3qX+foV4AguT5qxwRlJDzJtf57d4xLNwtwrfb7SzKCoikoae8Bvxf0zdaEG/xWssp/w=="
+        },
+        {
+          "version": "2.0.1",
+          "lock_sha256": "dc7db306a8f0cc6121f4859f17bc3fea9c3db23c16845994e83b27e8a8c968d4",
+          "integrity": "sha512-C14oTzTZy8DH1Eq8N78owrCWvf3+cnJw88BTK/N3DYWVxDJuJzPaNdplzYxDYuuXXGvqBcO4Vy5SOrwAooXSWw=="
+        }
+      ],
+      "rows": [
+        {
+          "id": "legacy-string",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "actual": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "actual": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "date-object",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "parse-iso",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "API_UNAVAILABLE",
+          "status": "API_UNAVAILABLE",
+          "observations": [],
+          "matched": true
+        },
+        {
+          "id": "invalid-date",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "INVALID_DATE",
+          "status": "INVALID_DATE",
+          "observations": [
+            {
+              "invalid": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "offset-mutant",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                2,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                1,
+                2,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                10,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "noop-mutant",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                28,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2019,
+                12,
+                31,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                8,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "legacy-string",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "INVALID_DATE",
+          "status": "INVALID_DATE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "date-object",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "parse-iso",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "actual": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "actual": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "invalid-date",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "INVALID_DATE",
+          "status": "INVALID_DATE",
+          "observations": [
+            {
+              "invalid": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "offset-mutant",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                2,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                1,
+                2,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                10,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "noop-mutant",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                28,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2019,
+                12,
+                31,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                8,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "legacy-string",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "INVALID_DATE",
+          "status": "INVALID_DATE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "actual": null,
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "date-object",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "parse-iso",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "actual": [
+                2020,
+                1,
+                1,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "actual": [
+                2020,
+                3,
+                9,
+                0
+              ],
+              "input_unchanged": true,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "invalid-date",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "INVALID_DATE",
+          "status": "INVALID_DATE",
+          "observations": [
+            {
+              "invalid": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "offset-mutant",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                2,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                1,
+                2,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                10,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "id": "noop-mutant",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": "2020-02-28",
+              "amount": 1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                28,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-02-29",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "actual": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2019-12-31",
+              "amount": 1,
+              "expected": [
+                2020,
+                1,
+                1,
+                12
+              ],
+              "actual": [
+                2019,
+                12,
+                31,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-01",
+              "amount": -1,
+              "expected": [
+                2020,
+                2,
+                29,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                1,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            },
+            {
+              "input": "2020-03-08",
+              "amount": 1,
+              "expected": [
+                2020,
+                3,
+                9,
+                12
+              ],
+              "actual": [
+                2020,
+                3,
+                8,
+                12
+              ],
+              "input_unchanged": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        }
+      ],
+      "stderr": "Starting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.0\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\nStarting with v2.0.0-beta.1 date-fns doesn't accept strings as arguments. Please use `parseISO` to parse strings. See: https://git.io/fjule\nError\n    at toDate (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\toDate\\index.js:55:20)\n    at Object.addDays (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\packages\\2.0.1\\node_modules\\date-fns\\addDays\\index.js:41:34)\n    at C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:28:55\n    at Array.map (<anonymous>)\n    at probe (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:24:33)\n    at worker (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:63:24)\n    at Object.<anonymous> (C:\\Users\\Azmat\\.codex\\.chatgpt-projects\\g-p-6aa39d6aaba88191a62fc219d4191360\\npm-compatibility-aware-rag-m5\\milestone5\\date_fns\\run_controls.cjs:70:30)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n"
+    }
+  ],
+  "passed": true
+}

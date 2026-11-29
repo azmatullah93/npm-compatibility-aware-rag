@@ -1,0 +1,21 @@
+{
+  "package":"date-fns",
+  "split":"development-only",
+  "family":"calendar-day-addition",
+  "releases":["1.30.1","2.0.0","2.0.1"],
+  "selection":"Latest stable v1 release published before first stable v2; first stable v2; first patch of v2.0. Captured registry publication frame is retained.",
+  "timezones":["UTC","America/New_York"],
+  "capabilities":[
+    {"id":"legacy-string","documents":["v1-add-days","v2-string-migration"],"labels":{"1.30.1":"supported","2.0.0":"unsupported","2.0.1":"unsupported"}},
+    {"id":"date-object","documents":["v1-add-days","v2-add-days","v2-patch-add-days"],"labels":{"1.30.1":"supported","2.0.0":"supported","2.0.1":"supported"}},
+    {"id":"parse-iso","documents":["v2-string-migration","v2-patch-string-migration"],"labels":{"1.30.1":"unsupported","2.0.0":"supported","2.0.1":"supported"}}
+  ],
+  "tasks":[
+    {"id":"calendar-days-v1","release":"1.30.1","family":"calendar-day-addition"},
+    {"id":"calendar-days-v2","release":"2.0.0","family":"calendar-day-addition"},
+    {"id":"calendar-days-v2-patch","release":"2.0.1","family":"calendar-day-addition"}
+  ],
+  "shared_prompt":"Implement addCalendarDays(date, amount) using the installed date-fns release. Accept a local calendar date string in YYYY-MM-DD format and an integer day offset. Return the resulting local calendar date as YYYY-MM-DD. Handle leap days, month/year boundaries, negative offsets and daylight-saving transitions. Do not interpret local date strings as UTC instants.",
+  "review_status":"Historical-source and independent-execution support; second human adjudication pending.",
+  "scope":"Only enumerated exact releases and tested input domains. Capability controls are building blocks for the task; no generated solution runner or model score is claimed."
+}

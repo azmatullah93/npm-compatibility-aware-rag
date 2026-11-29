@@ -13,7 +13,7 @@
     {"package":"mongoose","role":"database ODM","decision":"deferred","reason":"Require database-backed persistence controls before admission."},
     {"package":"react-router","role":"client routing","decision":"pending eligibility","reason":"Requires browser harness and historical documentation audit."},
     {"package":"axios","role":"HTTP client","decision":"pending eligibility","reason":"Requires migration and local-server behavior audit."},
-    {"package":"date-fns","role":"date utilities","decision":"pending eligibility","reason":"Requires timezone-explicit oracle and historical source audit."},
+    {"package":"date-fns","role":"date utilities","decision":"second development slice","releases":["1.30.1","2.0.0","2.0.1"],"reason":"Historical npm-shipped MIT documentation verified by archive integrity; local calendar arithmetic permits independent expected dates and two-timezone controls. Latest stable v1 before first stable v2, plus first v2.0 patch; registry frame retained. Selected before model outcomes, not a random sample."},
     {"package":"zod","role":"schema validation","decision":"pending eligibility","reason":"Requires error-shape and parsing migration audit."}
   ]
 }

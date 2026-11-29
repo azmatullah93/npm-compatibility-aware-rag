@@ -4,6 +4,17 @@ This directory starts a separate benchmark at pilot commit
 `e5c8f70e79636aac937d05406ac93d95363a6cb8`. It does not complete or modify
 the frozen Milestone 4 five-condition experiment. No model API was called.
 
+## Second development slice (2026-11-29)
+
+The initial Express slice was reviewed and committed as `f187949`.
+[date_fns/README.md](date_fns/README.md) adds authentic historical documentation
+shipped in three exact date-fns releases, five verbatim excerpts, nine supported
+or unsupported capability points, and 36 observed controls across two time zones.
+Both slices now pass **18 Python integrity tests**. Run
+`python milestone5/validate_all.py` to validate both offline. Together they cover
+two development families and five task instances, not five independent families.
+The sections below retain the initial Express slice's scope and observations.
+
 ## Inspection and decisions
 
 On 2026-11-29, GitHub PR #3 was open, draft, and at the same commit. Its 13

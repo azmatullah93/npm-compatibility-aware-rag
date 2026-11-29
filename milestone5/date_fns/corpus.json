@@ -1,0 +1,47 @@
+[
+  {
+    "id": "v1-add-days",
+    "version": "1.30.1",
+    "source": "snapshots/1.30.1/add_days/index.js",
+    "first_line": 3,
+    "last_line": 18,
+    "text": "/**\n * @category Day Helpers\n * @summary Add the specified number of days to the given date.\n *\n * @description\n * Add the specified number of days to the given date.\n *\n * @param {Date|String|Number} date - the date to be changed\n * @param {Number} amount - the amount of days to be added\n * @returns {Date} the new date with the days added\n *\n * @example\n * // Add 10 days to 1 September 2014:\n * var result = addDays(new Date(2014, 8, 1), 10)\n * //=> Thu Sep 11 2014 00:00:00\n */\n",
+    "sha256": "35f581160c6b1b510ca05982162e39e4bb24d4b7c6e5465c9fc26807079d0218"
+  },
+  {
+    "id": "v2-add-days",
+    "version": "2.0.0",
+    "source": "snapshots/2.0.0/addDays/index.js",
+    "first_line": 14,
+    "last_line": 35,
+    "text": "/**\n * @name addDays\n * @category Day Helpers\n * @summary Add the specified number of days to the given date.\n *\n * @description\n * Add the specified number of days to the given date.\n *\n * ### v2.0.0 breaking changes:\n *\n * - [Changes that are common for the whole library](https://github.com/date-fns/date-fns/blob/master/docs/upgradeGuide.md#Common-Changes).\n *\n * @param {Date|Number} date - the date to be changed\n * @param {Number} amount - the amount of days to be added\n * @returns {Date} the new date with the days added\n * @throws {TypeError} 2 arguments required\n *\n * @example\n * // Add 10 days to 1 September 2014:\n * var result = addDays(new Date(2014, 8, 1), 10)\n * //=> Thu Sep 11 2014 00:00:00\n */\n",
+    "sha256": "7d20980dfefea1a5018864f6bd9f36a559a8f313029fb43accd659dc63f25cc9"
+  },
+  {
+    "id": "v2-string-migration",
+    "version": "2.0.0",
+    "source": "snapshots/2.0.0/docs/upgradeGuide.md",
+    "first_line": 23,
+    "last_line": 37,
+    "text": "### String arguments\n\nFunctions now don't accept strings as arguments. Strings should\nbe parsed using `parseISO` (ISO 8601) or `parse`.\n\nSee [this post](https://blog.date-fns.org/post/we-cut-date-fns-v2-minimal-build-size-down-to-300-bytes-and-now-its-the-smallest-date-library-18f2nvh2z0yal) for more details.\n\n```javascript\n// Before v2.0.0\naddDays('2016-01-01', 1)\n\n// v2.0.0 onward\naddDays(parseISO('2016-01-01'), 1)\n```\n\n",
+    "sha256": "e518dedae61368e3f369fc8c2522b5e536045c40b8aa740b74ccbef5a94c540b"
+  },
+  {
+    "id": "v2-patch-add-days",
+    "version": "2.0.1",
+    "source": "snapshots/2.0.1/addDays/index.js",
+    "first_line": 14,
+    "last_line": 35,
+    "text": "/**\n * @name addDays\n * @category Day Helpers\n * @summary Add the specified number of days to the given date.\n *\n * @description\n * Add the specified number of days to the given date.\n *\n * ### v2.0.0 breaking changes:\n *\n * - [Changes that are common for the whole library](https://github.com/date-fns/date-fns/blob/master/docs/upgradeGuide.md#Common-Changes).\n *\n * @param {Date|Number} date - the date to be changed\n * @param {Number} amount - the amount of days to be added\n * @returns {Date} the new date with the days added\n * @throws {TypeError} 2 arguments required\n *\n * @example\n * // Add 10 days to 1 September 2014:\n * var result = addDays(new Date(2014, 8, 1), 10)\n * //=> Thu Sep 11 2014 00:00:00\n */\n",
+    "sha256": "7d20980dfefea1a5018864f6bd9f36a559a8f313029fb43accd659dc63f25cc9"
+  },
+  {
+    "id": "v2-patch-string-migration",
+    "version": "2.0.1",
+    "source": "snapshots/2.0.1/docs/upgradeGuide.md",
+    "first_line": 23,
+    "last_line": 37,
+    "text": "### String arguments\n\nFunctions now don't accept strings as arguments. Strings should\nbe parsed using `parseISO` (ISO 8601) or `parse`.\n\nSee [this post](https://blog.date-fns.org/post/we-cut-date-fns-v2-minimal-build-size-down-to-300-bytes-and-now-its-the-smallest-date-library-18f2nvh2z0yal) for more details.\n\n```javascript\n// Before v2.0.0\naddDays('2016-01-01', 1)\n\n// v2.0.0 onward\naddDays(parseISO('2016-01-01'), 1)\n```\n\n",
+    "sha256": "e518dedae61368e3f369fc8c2522b5e536045c40b8aa740b74ccbef5a94c540b"
+  }
+]

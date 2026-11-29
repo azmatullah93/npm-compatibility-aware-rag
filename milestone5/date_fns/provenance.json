@@ -1,0 +1,224 @@
+{
+  "package": "date-fns",
+  "retrieved_at": "2026-11-29T15:25:35.751240+00:00",
+  "registry_url": "https://registry.npmjs.org/date-fns",
+  "selection_boundary": "2019-08-20T13:15:55.806Z",
+  "stable_v1_v2_publication_frame": {
+    "1.0.0": "2016-05-18T16:04:20.122Z",
+    "1.1.0": "2016-05-19T17:09:58.628Z",
+    "1.1.1": "2016-05-19T18:42:44.560Z",
+    "1.2.0": "2016-05-23T07:42:35.839Z",
+    "1.3.0": "2016-05-26T06:21:01.003Z",
+    "1.4.0": "2016-10-09T15:42:49.648Z",
+    "1.5.0": "2016-10-12T16:55:05.724Z",
+    "1.5.1": "2016-10-12T17:18:41.138Z",
+    "1.5.2": "2016-10-13T09:46:22.046Z",
+    "1.6.0": "2016-10-16T15:19:44.747Z",
+    "1.7.0": "2016-10-20T15:15:20.386Z",
+    "1.8.0": "2016-10-23T16:02:48.876Z",
+    "1.8.1": "2016-10-24T15:09:19.979Z",
+    "1.9.0": "2016-10-25T09:01:13.154Z",
+    "1.10.0": "2016-11-01T13:51:44.915Z",
+    "1.11.0": "2016-11-23T09:44:35.168Z",
+    "1.11.1": "2016-11-24T19:04:15.972Z",
+    "1.11.2": "2016-11-28T13:34:27.506Z",
+    "1.12.0": "2016-12-05T10:56:51.365Z",
+    "1.12.1": "2016-12-05T13:38:35.624Z",
+    "1.13.0": "2016-12-06T08:16:20.991Z",
+    "1.14.0": "2016-12-06T17:15:09.224Z",
+    "1.14.1": "2016-12-06T17:22:27.283Z",
+    "1.15.0": "2016-12-07T09:17:16.262Z",
+    "1.15.1": "2016-12-07T13:46:18.703Z",
+    "1.16.0": "2016-12-08T11:43:31.433Z",
+    "1.17.0": "2016-12-10T10:19:41.569Z",
+    "1.18.0": "2016-12-12T15:57:08.019Z",
+    "1.19.0": "2016-12-13T17:20:41.140Z",
+    "1.20.0": "2016-12-14T06:24:01.109Z",
+    "1.20.1": "2016-12-14T08:42:25.785Z",
+    "1.21.0": "2016-12-16T15:53:39.144Z",
+    "1.21.1": "2016-12-18T09:29:46.508Z",
+    "1.22.0": "2016-12-28T09:59:34.949Z",
+    "1.23.0": "2017-01-05T17:35:57.097Z",
+    "1.24.0": "2017-01-06T20:10:43.924Z",
+    "1.25.0": "2017-01-11T21:09:53.651Z",
+    "1.26.0": "2017-01-15T20:03:55.395Z",
+    "1.27.0": "2017-01-19T18:39:38.540Z",
+    "1.27.1": "2017-01-20T21:33:56.284Z",
+    "1.27.2": "2017-02-01T13:46:53.512Z",
+    "1.28.0": "2017-02-27T10:34:07.396Z",
+    "1.28.1": "2017-03-19T15:56:56.789Z",
+    "1.28.2": "2017-03-27T16:58:14.981Z",
+    "1.28.3": "2017-04-14T05:47:52.847Z",
+    "1.28.4": "2017-04-26T14:46:11.137Z",
+    "1.28.5": "2017-05-19T11:12:09.786Z",
+    "1.29.0": "2017-10-11T11:59:00.391Z",
+    "1.30.0": "2018-12-10T14:00:07.659Z",
+    "1.30.1": "2018-12-10T14:06:18.432Z",
+    "2.0.0": "2019-08-20T13:15:55.806Z",
+    "2.0.1": "2019-08-23T15:58:43.086Z",
+    "2.1.0": "2019-09-06T14:48:27.263Z",
+    "2.2.1": "2019-09-12T15:34:15.223Z",
+    "2.3.0": "2019-09-24T14:28:40.311Z",
+    "2.4.0": "2019-09-27T14:30:09.506Z",
+    "2.4.1": "2019-09-28T15:58:47.795Z",
+    "2.5.0": "2019-10-16T06:49:41.480Z",
+    "2.5.1": "2019-10-18T09:28:34.888Z",
+    "2.6.0": "2019-10-22T12:58:51.469Z",
+    "2.7.0": "2019-11-07T11:53:39.493Z",
+    "2.8.0": "2019-11-19T09:28:44.758Z",
+    "2.8.1": "2019-11-22T06:28:47.266Z",
+    "2.9.0": "2020-01-08T13:06:33.278Z",
+    "2.10.0": "2020-02-25T10:51:06.460Z",
+    "2.11.0": "2020-03-13T20:36:52.246Z",
+    "2.11.1": "2020-03-26T18:56:49.556Z",
+    "2.12.0": "2020-04-09T17:45:23.176Z",
+    "2.13.0": "2020-05-06T21:11:25.239Z",
+    "2.14.0": "2020-05-18T17:21:23.390Z",
+    "2.15.0": "2020-07-17T15:16:39.069Z",
+    "2.16.0": "2020-08-27T13:54:40.048Z",
+    "2.16.1": "2020-08-31T14:28:27.404Z",
+    "2.17.0": "2021-02-05T14:09:28.758Z",
+    "2.18.0": "2021-03-01T13:52:18.995Z",
+    "2.19.0": "2021-03-05T03:54:52.036Z",
+    "2.20.0": "2021-04-08T04:30:15.738Z",
+    "2.20.1": "2021-04-09T12:46:47.748Z",
+    "2.20.2": "2021-04-12T13:14:35.042Z",
+    "2.20.3": "2021-04-13T12:10:32.276Z",
+    "2.21.0": "2021-04-14T13:22:50.659Z",
+    "2.21.1": "2021-04-15T07:33:49.434Z",
+    "2.21.2": "2021-05-05T06:42:06.697Z",
+    "2.21.3": "2021-05-08T03:56:49.649Z",
+    "2.22.0": "2021-05-28T06:05:15.676Z",
+    "2.22.1": "2021-05-28T12:04:04.416Z",
+    "2.23.0": "2021-07-23T06:04:04.494Z",
+    "2.24.0": "2021-09-17T05:38:32.067Z",
+    "2.25.0": "2021-10-05T08:10:12.438Z",
+    "2.26.0": "2021-11-19T07:59:51.957Z",
+    "2.27.0": "2021-11-30T10:10:58.653Z",
+    "2.28.0": "2021-12-28T15:06:10.743Z",
+    "2.29.0": "2022-07-22T07:01:39.058Z",
+    "2.29.1": "2022-07-22T12:10:10.210Z",
+    "2.29.2": "2022-08-18T12:18:39.689Z",
+    "2.29.3": "2022-09-13T12:36:12.348Z",
+    "2.30.0": "2023-04-30T02:49:47.228Z"
+  },
+  "releases": [
+    {
+      "version": "1.30.1",
+      "published_at": "2018-12-10T14:06:18.432Z",
+      "git_head": null,
+      "tarball_url": "https://registry.npmjs.org/date-fns/-/date-fns-1.30.1.tgz",
+      "integrity": "sha512-hBSVCvSmWC+QypYObzwGOd9wqdDpOt+0wl0KbU+R+uuZBS1jN8VsD1ss3irQDknRj5NvxiTF6oj/nDRnN/UQNw==",
+      "shasum": "2e71bf0b119153dbb4cc4e88d9ea5acfb50dc05c",
+      "tarball_sha256": "e268f64039051d9cfae7d2bbb1d21d02687b681fbf2096db58feb97862f79457",
+      "files": [
+        {
+          "path": "snapshots/1.30.1/README.md",
+          "member": "package/README.md",
+          "sha256": "609f1d0bbe0b120786d5a0c9731118cb9717104bdc659e22df864adb0e8d310a"
+        },
+        {
+          "path": "snapshots/1.30.1/LICENSE.md",
+          "member": "package/LICENSE.md",
+          "sha256": "1dfbbac5a82cc97a893b4df060ae5f04bf7ccd6be06727373beab06f02c6ae5a"
+        },
+        {
+          "path": "snapshots/1.30.1/CHANGELOG.md",
+          "member": "package/CHANGELOG.md",
+          "sha256": "d84002015740239a03977dd3e518c038fd93c74e46354b1bc61d2cb2979e6d1b"
+        },
+        {
+          "path": "snapshots/1.30.1/add_days/index.js",
+          "member": "package/add_days/index.js",
+          "sha256": "9851bea30784fe07e402abd0674cd5e14b76f0ea74481489a2ac8fdfb6d87d6d"
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "version": "2.0.0",
+      "published_at": "2019-08-20T13:15:55.806Z",
+      "git_head": null,
+      "tarball_url": "https://registry.npmjs.org/date-fns/-/date-fns-2.0.0.tgz",
+      "integrity": "sha512-nGZDA64Ktq5uTWV4LEH3qX+foV4AguT5qxwRlJDzJtf57d4xLNwtwrfb7SzKCoikoae8Bvxf0zdaEG/xWssp/w==",
+      "shasum": "52f05c6ae1fe0e395670082c72b690ab781682d0",
+      "tarball_sha256": "2ac68382b89be329e8296205596c5e506fd256dcade84d9b31121c1c3e0d32d2",
+      "files": [
+        {
+          "path": "snapshots/2.0.0/README.md",
+          "member": "package/README.md",
+          "sha256": "0aeeb7a3ff3513d1bbb295513b393ed7caf262a817f5fb3223aa1f460e3e73a9"
+        },
+        {
+          "path": "snapshots/2.0.0/LICENSE.md",
+          "member": "package/LICENSE.md",
+          "sha256": "1dfbbac5a82cc97a893b4df060ae5f04bf7ccd6be06727373beab06f02c6ae5a"
+        },
+        {
+          "path": "snapshots/2.0.0/CHANGELOG.md",
+          "member": "package/CHANGELOG.md",
+          "sha256": "d18cbb5d0c7ac7a8b10be538e21f1af9a0d1b92b2b2c4705ae73c383d20aec4c"
+        },
+        {
+          "path": "snapshots/2.0.0/docs/upgradeGuide.md",
+          "member": "package/docs/upgradeGuide.md",
+          "sha256": "fda50df1cb7432500cb43ee5d59e2c723f553a87ee2f014599406c23ddb9f773"
+        },
+        {
+          "path": "snapshots/2.0.0/addDays/index.js",
+          "member": "package/addDays/index.js",
+          "sha256": "4f3461f2c55ada52a24fc1f4ac5e0c1ff3ae7b643b3bd736976dd1c27de9a184"
+        },
+        {
+          "path": "snapshots/2.0.0/parseISO/index.js",
+          "member": "package/parseISO/index.js",
+          "sha256": "3c41ac8173bcddd97b20e3c2e4c584454a03066ec76601d946c7dbebc41a04e2"
+        }
+      ],
+      "license": "MIT"
+    },
+    {
+      "version": "2.0.1",
+      "published_at": "2019-08-23T15:58:43.086Z",
+      "git_head": null,
+      "tarball_url": "https://registry.npmjs.org/date-fns/-/date-fns-2.0.1.tgz",
+      "integrity": "sha512-C14oTzTZy8DH1Eq8N78owrCWvf3+cnJw88BTK/N3DYWVxDJuJzPaNdplzYxDYuuXXGvqBcO4Vy5SOrwAooXSWw==",
+      "shasum": "c5f30e31d3294918e6b6a82753a4e719120e203d",
+      "tarball_sha256": "2c37440d60b54f6dff15ec21a35b9b369d07edc08a134ab9c9c658571a48971b",
+      "files": [
+        {
+          "path": "snapshots/2.0.1/README.md",
+          "member": "package/README.md",
+          "sha256": "8647db34d7436ed98e7bfe61e770282ea76673dcb837dc1fcc364068b986ad9c"
+        },
+        {
+          "path": "snapshots/2.0.1/LICENSE.md",
+          "member": "package/LICENSE.md",
+          "sha256": "1dfbbac5a82cc97a893b4df060ae5f04bf7ccd6be06727373beab06f02c6ae5a"
+        },
+        {
+          "path": "snapshots/2.0.1/CHANGELOG.md",
+          "member": "package/CHANGELOG.md",
+          "sha256": "a21d0a9ee1d90c5a75ea43db9b3933359dd091801ba2cba5934686a16d4252ec"
+        },
+        {
+          "path": "snapshots/2.0.1/docs/upgradeGuide.md",
+          "member": "package/docs/upgradeGuide.md",
+          "sha256": "fda50df1cb7432500cb43ee5d59e2c723f553a87ee2f014599406c23ddb9f773"
+        },
+        {
+          "path": "snapshots/2.0.1/addDays/index.js",
+          "member": "package/addDays/index.js",
+          "sha256": "4f3461f2c55ada52a24fc1f4ac5e0c1ff3ae7b643b3bd736976dd1c27de9a184"
+        },
+        {
+          "path": "snapshots/2.0.1/parseISO/index.js",
+          "member": "package/parseISO/index.js",
+          "sha256": "3c41ac8173bcddd97b20e3c2e4c584454a03066ec76601d946c7dbebc41a04e2"
+        }
+      ],
+      "license": "MIT"
+    }
+  ],
+  "scope": "Historical files shipped in exact npm releases, not current website documentation"
+}

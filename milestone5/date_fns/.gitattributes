@@ -1,0 +1,4 @@
+snapshots/** -text
+*.json -text
+*.cjs -text
+packages/**/package-lock.json -text
