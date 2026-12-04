@@ -4,6 +4,16 @@ This directory starts a separate benchmark at pilot commit
 `e5c8f70e79636aac937d05406ac93d95363a6cb8`. It does not complete or modify
 the frozen Milestone 4 five-condition experiment. No model API was called.
 
+## Local benchmark review and additional families
+
+[Review and local reproduction commands](BENCHMARK_REVIEW_2026-11-29.md) document
+the design limitations and two added families (formatting tokens and comparison
+arity). Their 48 local control outcomes are retained separately under
+`extra_families/`. The benchmark now contains four development families across
+two libraries. This extension uses only previously installed packages; no model
+APIs, new downloads or GitHub Actions runs were used. It is not yet part of the
+live CI stage, which continues to target the original 44 controls.
+
 ## Automated reproducibility checks
 
 `.github/workflows/milestone5.yml` runs on Milestone 5 branch pushes, relevant pull

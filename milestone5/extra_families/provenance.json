@@ -1,0 +1,53 @@
+{
+  "files": [
+    {
+      "version": "1.30.1",
+      "member": "format/index.js",
+      "file": "snapshots/1.30.1/format/index.js",
+      "sha256": "4b0acaf8102f7c456b3ded61f73502b1ef50d822a6646667e3cccec12a965d96",
+      "acquisition": "Existing local npm install; no fresh tarball download or independent tarball re-verification"
+    },
+    {
+      "version": "1.30.1",
+      "member": "is_after/index.js",
+      "file": "snapshots/1.30.1/is_after/index.js",
+      "sha256": "d0df32a7e0e11ef75f7964775705e3d7738856a67786053621f57eece19386a0",
+      "acquisition": "Existing local npm install; no fresh tarball download or independent tarball re-verification"
+    },
+    {
+      "version": "2.0.0",
+      "member": "format/index.js",
+      "file": "snapshots/2.0.0/format/index.js",
+      "sha256": "e648194f20ae5b61879d84f4699666f01763018f87b4d6cac540c9b8dfc8fbe0",
+      "acquisition": "Existing local npm install; no fresh tarball download or independent tarball re-verification"
+    },
+    {
+      "version": "2.0.0",
+      "member": "isAfter/index.js",
+      "file": "snapshots/2.0.0/isAfter/index.js",
+      "sha256": "c57e9ff273bea672044dd204add0bf7f588887dfdcc6400d1cf01bd56d17ef16",
+      "acquisition": "Existing local npm install; no fresh tarball download or independent tarball re-verification"
+    },
+    {
+      "version": "2.0.1",
+      "member": "format/index.js",
+      "file": "snapshots/2.0.1/format/index.js",
+      "sha256": "e648194f20ae5b61879d84f4699666f01763018f87b4d6cac540c9b8dfc8fbe0",
+      "acquisition": "Existing local npm install; no fresh tarball download or independent tarball re-verification"
+    },
+    {
+      "version": "2.0.1",
+      "member": "isAfter/index.js",
+      "file": "snapshots/2.0.1/isAfter/index.js",
+      "sha256": "c57e9ff273bea672044dd204add0bf7f588887dfdcc6400d1cf01bd56d17ef16",
+      "acquisition": "Existing local npm install; no fresh tarball download or independent tarball re-verification"
+    }
+  ],
+  "locks": {
+    "1.30.1": "a1a6d1a1596c0094316c03b46fadfefccc064559e1022b72223b2ed186c60c4e",
+    "2.0.0": "1d97ed49eea6e9976ea2e6322b864e190810e2c5f0c5bf1524b22e07b64201ba",
+    "2.0.1": "dc7db306a8f0cc6121f4859f17bc3fea9c3db23c16845994e83b27e8a8c968d4"
+  },
+  "upstream_provenance": "../date_fns/provenance.json",
+  "migration_guide": "../date_fns/snapshots/2.0.0/docs/upgradeGuide.md"
+}

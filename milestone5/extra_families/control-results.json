@@ -1,0 +1,2752 @@
+{
+  "kind": "trusted-development-controls-not-model-results",
+  "node": "v24.20.0",
+  "platform": "win32",
+  "timestamp": "2026-11-29T18:28:54.810Z",
+  "runner_sha256": "22af9cad0e9d8f313a634759954add9477107ebce3d6a127e70a90a8b508ddbc",
+  "benchmark_sha256": "ccb326d09f1265d7b9018309c94816ac741949573bd3c6cc0494eb1c1a11df96",
+  "runs": [
+    {
+      "timezone": "UTC",
+      "resolved_timezone": "UTC",
+      "rows": [
+        {
+          "family": "format-tokens",
+          "id": "correct",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-12-31",
+              "passed": true
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-01-01",
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "migration",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-12-31",
+              "passed": true
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-01-01",
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "mutant-one",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-07-29",
+              "passed": false
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-07-31",
+              "passed": false
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-07-01",
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "mutant-two",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2020-02-29",
+              "passed": false
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2020-02-29",
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "correct",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "migration",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "LEGACY_FALSE",
+          "status": "LEGACY_FALSE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "actual": false,
+              "error": null
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "actual": false,
+              "error": null
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "actual": false,
+              "error": null
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "mutant-one",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": false,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "mutant-two",
+          "version": "1.30.1",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "correct",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-12-31",
+              "passed": true
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-01-01",
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "migration",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "EXPECTED_RANGE_ERROR",
+          "status": "EXPECTED_RANGE_ERROR",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "error": "RangeError",
+              "message": "Use `yyyy` instead of `YYYY` for formatting years; see: https://git.io/fxCyr"
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "error": "RangeError",
+              "message": "Use `yyyy` instead of `YYYY` for formatting years; see: https://git.io/fxCyr"
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "error": "RangeError",
+              "message": "Use `yyyy` instead of `YYYY` for formatting years; see: https://git.io/fxCyr"
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "mutant-one",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-07-29",
+              "passed": false
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-07-31",
+              "passed": false
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-07-01",
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "mutant-two",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2020-02-29",
+              "passed": false
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2020-02-29",
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "correct",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "migration",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "EXPECTED_TYPE_ERROR",
+          "status": "EXPECTED_TYPE_ERROR",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "error": "TypeError",
+              "message": "2 arguments required, but only 1 present"
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "error": "TypeError",
+              "message": "2 arguments required, but only 1 present"
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "error": "TypeError",
+              "message": "2 arguments required, but only 1 present"
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "mutant-one",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": false,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "mutant-two",
+          "version": "2.0.0",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "correct",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-12-31",
+              "passed": true
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-01-01",
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "migration",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "EXPECTED_RANGE_ERROR",
+          "status": "EXPECTED_RANGE_ERROR",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "error": "RangeError",
+              "message": "Use `yyyy` instead of `YYYY` for formatting years; see: https://git.io/fxCyr"
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "error": "RangeError",
+              "message": "Use `yyyy` instead of `YYYY` for formatting years; see: https://git.io/fxCyr"
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "error": "RangeError",
+              "message": "Use `yyyy` instead of `YYYY` for formatting years; see: https://git.io/fxCyr"
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "mutant-one",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-07-29",
+              "passed": false
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-07-31",
+              "passed": false
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-07-01",
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "mutant-two",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2020-02-29",
+              "passed": false
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2020-02-29",
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "correct",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "migration",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "EXPECTED_TYPE_ERROR",
+          "status": "EXPECTED_TYPE_ERROR",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "error": "TypeError",
+              "message": "2 arguments required, but only 1 present"
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "error": "TypeError",
+              "message": "2 arguments required, but only 1 present"
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "error": "TypeError",
+              "message": "2 arguments required, but only 1 present"
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "mutant-one",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": false,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "mutant-two",
+          "version": "2.0.1",
+          "timezone": "UTC",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        }
+      ]
+    },
+    {
+      "timezone": "America/New_York",
+      "resolved_timezone": "America/New_York",
+      "rows": [
+        {
+          "family": "format-tokens",
+          "id": "correct",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-12-31",
+              "passed": true
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-01-01",
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "migration",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-12-31",
+              "passed": true
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-01-01",
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "mutant-one",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-07-29",
+              "passed": false
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-07-31",
+              "passed": false
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-07-01",
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "mutant-two",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2020-02-29",
+              "passed": false
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2020-02-29",
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "correct",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "migration",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "LEGACY_FALSE",
+          "status": "LEGACY_FALSE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "actual": false,
+              "error": null
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "actual": false,
+              "error": null
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "actual": false,
+              "error": null
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "mutant-one",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": false,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "mutant-two",
+          "version": "1.30.1",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "correct",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-12-31",
+              "passed": true
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-01-01",
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "migration",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "EXPECTED_RANGE_ERROR",
+          "status": "EXPECTED_RANGE_ERROR",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "error": "RangeError",
+              "message": "Use `yyyy` instead of `YYYY` for formatting years; see: https://git.io/fxCyr"
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "error": "RangeError",
+              "message": "Use `yyyy` instead of `YYYY` for formatting years; see: https://git.io/fxCyr"
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "error": "RangeError",
+              "message": "Use `yyyy` instead of `YYYY` for formatting years; see: https://git.io/fxCyr"
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "mutant-one",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-07-29",
+              "passed": false
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-07-31",
+              "passed": false
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-07-01",
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "mutant-two",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2020-02-29",
+              "passed": false
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2020-02-29",
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "correct",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "migration",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "EXPECTED_TYPE_ERROR",
+          "status": "EXPECTED_TYPE_ERROR",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "error": "TypeError",
+              "message": "2 arguments required, but only 1 present"
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "error": "TypeError",
+              "message": "2 arguments required, but only 1 present"
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "error": "TypeError",
+              "message": "2 arguments required, but only 1 present"
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "mutant-one",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": false,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "mutant-two",
+          "version": "2.0.0",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "correct",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-12-31",
+              "passed": true
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-01-01",
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "migration",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "EXPECTED_RANGE_ERROR",
+          "status": "EXPECTED_RANGE_ERROR",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "error": "RangeError",
+              "message": "Use `yyyy` instead of `YYYY` for formatting years; see: https://git.io/fxCyr"
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "error": "RangeError",
+              "message": "Use `yyyy` instead of `YYYY` for formatting years; see: https://git.io/fxCyr"
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "error": "RangeError",
+              "message": "Use `yyyy` instead of `YYYY` for formatting years; see: https://git.io/fxCyr"
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "mutant-one",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-07-29",
+              "passed": false
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2019-07-31",
+              "passed": false
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2021-07-01",
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "format-tokens",
+          "id": "mutant-two",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                2020,
+                1,
+                29,
+                12,
+                7
+              ],
+              "expected": "2020-02-29",
+              "actual": "2020-02-29",
+              "passed": true
+            },
+            {
+              "input": [
+                2019,
+                11,
+                31,
+                12,
+                7
+              ],
+              "expected": "2019-12-31",
+              "actual": "2020-02-29",
+              "passed": false
+            },
+            {
+              "input": [
+                2021,
+                0,
+                1,
+                12,
+                7
+              ],
+              "expected": "2021-01-01",
+              "actual": "2020-02-29",
+              "passed": false
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "correct",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "PASS",
+          "status": "PASS",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "migration",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "EXPECTED_TYPE_ERROR",
+          "status": "EXPECTED_TYPE_ERROR",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "error": "TypeError",
+              "message": "2 arguments required, but only 1 present"
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "error": "TypeError",
+              "message": "2 arguments required, but only 1 present"
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "error": "TypeError",
+              "message": "2 arguments required, but only 1 present"
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "mutant-one",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": false,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ],
+          "matched": true
+        },
+        {
+          "family": "comparison-arity",
+          "id": "mutant-two",
+          "version": "2.0.1",
+          "timezone": "America/New_York",
+          "expected": "ASSERTION_FAILURE",
+          "status": "ASSERTION_FAILURE",
+          "observations": [
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ]
+              ],
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  28,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            },
+            {
+              "input": [
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ],
+                [
+                  2020,
+                  1,
+                  29,
+                  12
+                ]
+              ],
+              "expected": false,
+              "actual": true,
+              "passed": false
+            }
+          ],
+          "matched": true
+        }
+      ]
+    }
+  ]
+}

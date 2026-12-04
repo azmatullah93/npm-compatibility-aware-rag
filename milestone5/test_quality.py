@@ -11,7 +11,7 @@ class QualityGates(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / 'slice'
-        shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns('__pycache__', 'date_fns'))
+        shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns('__pycache__', 'date_fns', 'extra_families'))
 
     def alter(self, filename, change):
         p = self.root / filename

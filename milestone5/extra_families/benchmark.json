@@ -1,0 +1,155 @@
+{
+  "split": "development-only",
+  "versions": [
+    "1.30.1",
+    "2.0.0",
+    "2.0.1"
+  ],
+  "timezones": [
+    "UTC",
+    "America/New_York"
+  ],
+  "families": [
+    {
+      "id": "format-tokens",
+      "prompt": "Format a local Date as a four-digit calendar year, two-digit month and day (YYYY-MM-DD output). Use the installed date-fns release; preserve calendar dates around year and leap-day boundaries.",
+      "fixtures": [
+        {
+          "input": [
+            2020,
+            1,
+            29,
+            12,
+            7
+          ],
+          "expected": "2020-02-29"
+        },
+        {
+          "input": [
+            2019,
+            11,
+            31,
+            12,
+            7
+          ],
+          "expected": "2019-12-31"
+        },
+        {
+          "input": [
+            2021,
+            0,
+            1,
+            12,
+            7
+          ],
+          "expected": "2021-01-01"
+        }
+      ],
+      "expected": {
+        "correct": {
+          "1.30.1": "PASS",
+          "2.0.0": "PASS",
+          "2.0.1": "PASS"
+        },
+        "migration": {
+          "1.30.1": "PASS",
+          "2.0.0": "EXPECTED_RANGE_ERROR",
+          "2.0.1": "EXPECTED_RANGE_ERROR"
+        },
+        "mutant-one": {
+          "1.30.1": "ASSERTION_FAILURE",
+          "2.0.0": "ASSERTION_FAILURE",
+          "2.0.1": "ASSERTION_FAILURE"
+        },
+        "mutant-two": {
+          "1.30.1": "ASSERTION_FAILURE",
+          "2.0.0": "ASSERTION_FAILURE",
+          "2.0.1": "ASSERTION_FAILURE"
+        }
+      },
+      "source_section": "New formatting tokens; retained format API comments"
+    },
+    {
+      "id": "comparison-arity",
+      "prompt": "Implement a strict later-than comparison for two Date values using the installed date-fns release. Return false for equal instants. Explicitly reject a missing second argument with TypeError rather than relying on library defaults.",
+      "fixtures": [
+        {
+          "input": [
+            [
+              2020,
+              1,
+              29,
+              12
+            ],
+            [
+              2020,
+              1,
+              28,
+              12
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "input": [
+            [
+              2020,
+              1,
+              28,
+              12
+            ],
+            [
+              2020,
+              1,
+              29,
+              12
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "input": [
+            [
+              2020,
+              1,
+              29,
+              12
+            ],
+            [
+              2020,
+              1,
+              29,
+              12
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "expected": {
+        "correct": {
+          "1.30.1": "PASS",
+          "2.0.0": "PASS",
+          "2.0.1": "PASS"
+        },
+        "migration": {
+          "1.30.1": "LEGACY_FALSE",
+          "2.0.0": "EXPECTED_TYPE_ERROR",
+          "2.0.1": "EXPECTED_TYPE_ERROR"
+        },
+        "mutant-one": {
+          "1.30.1": "ASSERTION_FAILURE",
+          "2.0.0": "ASSERTION_FAILURE",
+          "2.0.1": "ASSERTION_FAILURE"
+        },
+        "mutant-two": {
+          "1.30.1": "ASSERTION_FAILURE",
+          "2.0.0": "ASSERTION_FAILURE",
+          "2.0.1": "ASSERTION_FAILURE"
+        }
+      },
+      "source_section": "TypeError; retained isAfter API comments"
+    }
+  ],
+  "scope": "Capability controls, not complete generated-solution evaluation; missing-argument wrapper for the comparison task is not scored.",
+  "review": "Author self-review; independent human adjudication pending"
+}
