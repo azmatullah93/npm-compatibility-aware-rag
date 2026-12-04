@@ -1,5 +1,27 @@
 # Resume here
 
+## Reference helpers validated through 3ae9da5
+
+User-reported local terminal results:
+- Comparison reference: commit 3eb42b7; 9/9 tests passed across
+  date-fns 1.30.1, 2.0.0 and 2.0.1. Includes explicit missing-argument
+  rejection, equal instants, input preservation and mutant rejection.
+- Formatting reference: commit 3ae9da5; 9/9 tests passed in UTC and
+  9/9 in America/New_York across the same releases. These are repeated
+  environment checks, not 18 independent tasks.
+- These are trusted reference tests, not model-generated results.
+- Both helpers are committed locally. Nothing was pushed.
+
+This supersedes the earlier instruction to implement the comparison
+wrapper. Do not repeat these tests unless relevant files change.
+Next bounded task: record reproducible reference-test evidence with
+source hashes, installed versions, environment and machine-readable
+results, without replacing historical evidence.
+
+Working preference: provide commands for the user to execute locally.
+Keep steps small and output concise. No model APIs, paid services,
+GitHub Actions, pushes or pilot changes.
+
 Updated 2026-12-04. Work only in the separate checkout, branch
 `research/milestone5-vertical-slice`. Original pilot is at e5c8f70 in
 `C:/Users/Azmat/Downloads/RM/Research/npm-compatibility-aware-rag`; do not alter it.
