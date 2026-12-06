@@ -1,0 +1,9 @@
+{
+  "milestone3/documents.json": "02467b23b266c15320a636fe40f092accde59f1bd5dc8ce305edc0684c7df8b8",
+  "milestone3/tasks.json": "db3f623fbad5ce2a532b9bb129872a5a191a667e6aa25943dc285717f5780370",
+  "milestone3/summary.json": "54c7de849022cbeb9bcd6a1f2eeea9db25cd57e62b5a3d80adfdbc1aab3b007d",
+  "milestone3/retrieval_results.csv": "b5cbafa08dc6407c42645e98aabd03e020575847262ee6c3d208b0380238cf8d",
+  "src/retrieval.py": "6a3b6a4ca9ac34e4324cac6136416a9b0c2b3ddbbf4a850e14d2b5d6837b18e5",
+  "src/dense_retrieval.py": "8173d577a8aaadf4b2e428f59960d320d77c17214f1f1cbe5053c90849991f34",
+  "milestone3/api_compatibility.py": "28b56dd3d26b0b354f450846eddbe37af43de3ca452a40b8cb628d3041122a97"
+}
