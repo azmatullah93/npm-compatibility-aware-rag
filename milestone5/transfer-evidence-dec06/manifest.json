@@ -1,0 +1,178 @@
+{
+  "archive_sha256": "402b6424833f7d218e74f89b0d6bd6fb2e95d29e6a0e5aba4dac7694bab15613",
+  "files_sha256": {
+    "run/.gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+    "run/1.30.1-each_day.js": "3bafdc2fd347059d28bfed2e3756f6b58ce7e069d77656cf1bec2f96902c2b03",
+    "run/1.30.1-is_weekend.js": "4f4ff0ad2fac24bba24a5bc5d4f29c1424daa3243e4845008c11513f1eedf73b",
+    "run/1.30.1-is_within_range.js": "8c35131204ff09a1a3e986a51769d3a938626cac09a6dac99b7e13e333ac44f5",
+    "run/2.0.0-eachDayOfInterval.js": "16c0997aa78699412f8e0063c80ad8d27b65f2bd13ad75ff4694d1d5454053bf",
+    "run/2.0.0-isWeekend.js": "3feaad8aeff639901d2365ce27f7704c0dc53c87e4253685700479ec1cceede0",
+    "run/2.0.0-isWithinInterval.js": "53c7345a348fcc032db3298fb2cb18e5e290e0a3932feb31076676974fe9f48f",
+    "run/2.0.1-eachDayOfInterval.js": "16c0997aa78699412f8e0063c80ad8d27b65f2bd13ad75ff4694d1d5454053bf",
+    "run/2.0.1-isWeekend.js": "3feaad8aeff639901d2365ce27f7704c0dc53c87e4253685700479ec1cceede0",
+    "run/2.0.1-isWithinInterval.js": "53c7345a348fcc032db3298fb2cb18e5e290e0a3932feb31076676974fe9f48f",
+    "run/controls-America_New_York.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run/controls-UTC.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run/controls.json": "bfe1fc20049dc5f4c152c803e79951c4413da111f50894d73c003ebe63c7bc08",
+    "run/LICENSE-1.30.1.md": "1dfbbac5a82cc97a893b4df060ae5f04bf7ccd6be06727373beab06f02c6ae5a",
+    "run/LICENSE-2.0.0.md": "1dfbbac5a82cc97a893b4df060ae5f04bf7ccd6be06727373beab06f02c6ae5a",
+    "run/LICENSE-2.0.1.md": "1dfbbac5a82cc97a893b4df060ae5f04bf7ccd6be06727373beab06f02c6ae5a",
+    "run/package-lock-1.30.1.json": "a1a6d1a1596c0094316c03b46fadfefccc064559e1022b72223b2ed186c60c4e",
+    "run/package-lock-2.0.0.json": "1d97ed49eea6e9976ea2e6322b864e190810e2c5f0c5bf1524b22e07b64201ba",
+    "run/package-lock-2.0.1.json": "dc7db306a8f0cc6121f4859f17bc3fea9c3db23c16845994e83b27e8a8c968d4",
+    "run/protocol.json": "5ef33f2ae6104a50bab347a7f0c1b2e0ce568771a3163d02a42300fb3e0b175d",
+    "run/protocol.sha256": "6c49aeb1d4bfe1bae767f7726cc298ed539571a43d7ffebdb80b67e753960ca5",
+    "run/results.json": "4ff1e741fa396cffe633a22efc9aa7debc8f3f8a02de3bb8451518d2b94f9265",
+    "run/SHA256SUMS.json": "59e7cc61039a13dbdd15afee51b1122d638e011384fb4c279d834be562526a99",
+    "scripts/run.py": "87a81b6fd364f8318f00dee909e2ca46596798f6e66932184ea2f5f93f7448a6",
+    "scripts/controls.cjs": "9b60220d21277c718adad7d0c3b26b7c9d8c7b76fae1478c146dfe639d3d44b3",
+    "scripts/README.md": "2a4716ce8780d0ab31659b31593f37d1724391899e736e32ceb61a234c3dd602",
+    "scripts/archive.py": "1969ee0cfc0f14f887082540692f39dff63b668ffa05457365a5236a78321dc0"
+  },
+  "protocol_sha256": "5ef33f2ae6104a50bab347a7f0c1b2e0ce568771a3163d02a42300fb3e0b175d",
+  "controls_matched": 72,
+  "task_rows": 18,
+  "api_families": 3,
+  "summary": [
+    {
+      "model": "bm25",
+      "mode": "unconstrained",
+      "n": 18,
+      "top1": 0.5,
+      "hit3": 0.8333333333333334,
+      "mrr3": 0.6666666666666666,
+      "abstained": 0.0,
+      "by_family": {
+        "within": {
+          "n": 6,
+          "top1_passes": 1
+        },
+        "days": {
+          "n": 6,
+          "top1_passes": 2
+        },
+        "weekend": {
+          "n": 6,
+          "top1_passes": 6
+        }
+      }
+    },
+    {
+      "model": "bm25",
+      "mode": "exact",
+      "n": 18,
+      "top1": 0.8333333333333334,
+      "hit3": 1.0,
+      "mrr3": 0.8888888888888888,
+      "abstained": 0.0,
+      "by_family": {
+        "within": {
+          "n": 6,
+          "top1_passes": 3
+        },
+        "days": {
+          "n": 6,
+          "top1_passes": 6
+        },
+        "weekend": {
+          "n": 6,
+          "top1_passes": 6
+        }
+      }
+    },
+    {
+      "model": "bm25",
+      "mode": "range",
+      "n": 18,
+      "top1": 0.8333333333333334,
+      "hit3": 0.8333333333333334,
+      "mrr3": 0.8333333333333334,
+      "abstained": 0.0,
+      "by_family": {
+        "within": {
+          "n": 6,
+          "top1_passes": 3
+        },
+        "days": {
+          "n": 6,
+          "top1_passes": 6
+        },
+        "weekend": {
+          "n": 6,
+          "top1_passes": 6
+        }
+      }
+    },
+    {
+      "model": "lsa",
+      "mode": "unconstrained",
+      "n": 18,
+      "top1": 0.5555555555555556,
+      "hit3": 0.7777777777777778,
+      "mrr3": 0.6666666666666666,
+      "abstained": 0.0,
+      "by_family": {
+        "within": {
+          "n": 6,
+          "top1_passes": 1
+        },
+        "days": {
+          "n": 6,
+          "top1_passes": 3
+        },
+        "weekend": {
+          "n": 6,
+          "top1_passes": 6
+        }
+      }
+    },
+    {
+      "model": "lsa",
+      "mode": "exact",
+      "n": 18,
+      "top1": 0.7777777777777778,
+      "hit3": 1.0,
+      "mrr3": 0.8703703703703703,
+      "abstained": 0.0,
+      "by_family": {
+        "within": {
+          "n": 6,
+          "top1_passes": 3
+        },
+        "days": {
+          "n": 6,
+          "top1_passes": 5
+        },
+        "weekend": {
+          "n": 6,
+          "top1_passes": 6
+        }
+      }
+    },
+    {
+      "model": "lsa",
+      "mode": "range",
+      "n": 18,
+      "top1": 0.7777777777777778,
+      "hit3": 0.7777777777777778,
+      "mrr3": 0.7777777777777778,
+      "abstained": 0.0,
+      "by_family": {
+        "within": {
+          "n": 6,
+          "top1_passes": 3
+        },
+        "days": {
+          "n": 6,
+          "top1_passes": 5
+        },
+        "weekend": {
+          "n": 6,
+          "top1_passes": 6
+        }
+      }
+    }
+  ],
+  "scope": "Prospective new API-family transfer on a library previously used for different development controls; not independent library generalization.",
+  "model_api_calls": 0
+}
