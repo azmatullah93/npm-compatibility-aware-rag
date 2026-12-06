@@ -1,0 +1,44 @@
+{
+  "dev": {
+    "observed_hit20_percent": 66.12466124661246,
+    "retained_gold_tie_sensitive_rows": 1,
+    "ties_reaching_saved_ranking_limit": 0,
+    "conservative_lower_percent_for_identified_ties": 66.07046070460704,
+    "diagnostic_keep_first": {
+      "question_id": {
+        "1": 32.82691264243082,
+        "5": 51.76342919153554,
+        "10": 59.848073792729245,
+        "20": 66.14215952251763
+      },
+      "nl": {
+        "1": 33.55518580144204,
+        "5": 52.57903494176373,
+        "10": 60.67665002773156,
+        "20": 66.88851913477538
+      }
+    },
+    "caution": "Tie bound covers identified saved ties only; deduplicated scores are diagnostics, not replacement results."
+  },
+  "test": {
+    "observed_hit20_percent": 65.40948275862068,
+    "retained_gold_tie_sensitive_rows": 0,
+    "ties_reaching_saved_ranking_limit": 0,
+    "conservative_lower_percent_for_identified_ties": 65.40948275862068,
+    "diagnostic_keep_first": {
+      "question_id": {
+        "1": 32.17768147345612,
+        "5": 50.4875406283857,
+        "10": 58.28819068255688,
+        "20": 65.33044420368364
+      },
+      "nl": {
+        "1": 32.45614035087719,
+        "5": 50.76754385964912,
+        "10": 58.66228070175438,
+        "20": 65.78947368421052
+      }
+    },
+    "caution": "Tie bound covers identified saved ties only; deduplicated scores are diagnostics, not replacement results."
+  }
+}

@@ -1,0 +1,2772 @@
+{
+  "scope": "Forensic diagnostics of existing results; not a new retrieval or generation run.",
+  "published_dev_table4": {
+    "1": 32.81,
+    "5": 51.73,
+    "10": 59.86,
+    "20": 62.01
+  },
+  "interpretation": "No diagnostic subset replaces primary results. Differences do not by themselves identify a causal explanation.",
+  "original_data_archive_sha256": "9d2b7fa5ac68b4ff1e2b3b95b4007c18cc3db06e43c41dfd072e254047d1dd1a",
+  "input_sha256": {
+    "upstream-shallow\\retriever\\eval.py": "abe57116106218cd2adbe3515be61171216d45d1a7a5e5190c0ca6fc1bef942e",
+    "run-cpu\\data\\tldr\\cmd_dev.seed.json": "6b219bb88ded744e6c5053bce42453330305dc4d38ac68cafedfa0b3a319ad7d",
+    "run-cpu\\data\\tldr\\cmd_dev.oracle_man.full.json": "c2bb852f34fab6408235070b3a93023afe2d47ba3213dba94d5bcfccc22b3b29",
+    "run-cpu\\data\\tldr\\cmd_dev.full.bash_man_whole.nl.manual.json": "19b155e53342fa7e97a09cace16e2ad7219fb0c2c786ec2931061eed9458040e",
+    "run-cpu\\data\\tldr\\cmd_test.seed.json": "75d319267d89519e161859d9b465be5cccc0d5d537de5cbfdc23b0f6ecf3e1d8",
+    "run-cpu\\data\\tldr\\cmd_test.oracle_man.full.json": "1893b8dcab0051f3317e6c3b31f6797b7bef33282182ac17743aa09b3d62524d",
+    "run-cpu\\data\\tldr\\cmd_test.full.bash_man_whole.nl.manual.json": "f8656d9e48377661c9b1fd5b9df87b32c54d22ce280c23b39b0086f22f1a5542"
+  },
+  "dataset_archive_inventory": [
+    "docprompting_data/.DS_Store",
+    "docprompting_data/tldr/cmd_train.oracle_man.full.json",
+    "docprompting_data/tldr/tldr_docs.json",
+    "docprompting_data/tldr/fid.cmd_test.codet5.t10.json",
+    "docprompting_data/tldr/fid.cmd_model_select.codet5.t10.json",
+    "docprompting_data/tldr/cmd_dev.seed.json",
+    "docprompting_data/tldr/cmd_test.seed.json",
+    "docprompting_data/tldr/cmd_train.seed.json",
+    "docprompting_data/tldr/cmd_dev.oracle_man.full.json",
+    "docprompting_data/tldr/fid.cmd_train.codet5.t10.json",
+    "docprompting_data/tldr/manual_all_raw.json",
+    "docprompting_data/tldr/fid.cmd_dev.codet5.t10.json",
+    "docprompting_data/tldr/manual_section.json",
+    "docprompting_data/tldr/cmd_test.oracle_man.full.json",
+    "docprompting_data/conala/python_manual_firstpara.tok.id",
+    "docprompting_data/conala/cmd_train.oracle_man.full.json",
+    "docprompting_data/conala/python_manual_firstpara.tok.txt",
+    "docprompting_data/conala/train_retriever_sup_unsup.json",
+    "docprompting_data/conala/.DS_Store",
+    "docprompting_data/conala/dev_retriever.json",
+    "docprompting_data/conala/retrieval_results.json",
+    "docprompting_data/conala/example_fid_data.json",
+    "docprompting_data/conala/fid.cmd_test.codet5.t10.json",
+    "docprompting_data/conala/unittest_docprompting_conala.json",
+    "docprompting_data/conala/conala_nl.id",
+    "docprompting_data/conala/conala_docs.json",
+    "docprompting_data/conala/cmd_dev.oracle_man.full.json",
+    "docprompting_data/conala/fid.cmd_train.codet5.t10.json",
+    "docprompting_data/conala/conala_nl.txt",
+    "docprompting_data/conala/fid.cmd_dev.codet5.t10.json",
+    "docprompting_data/conala/cmd_test.oracle_man.full.json",
+    "docprompting_data/conala/fid.cmd_tmp.codet5.t10.json"
+  ],
+  "splits": {
+    "dev": {
+      "n": 1845,
+      "released_seed_and_oracle_byte_match": true,
+      "row_alignment": true,
+      "upstream_evaluator_agreement": true,
+      "cutoffs": [
+        {
+          "k": 1,
+          "substring_hits": 605,
+          "exact_hits": 583,
+          "n": 1845,
+          "substring_percent": 32.79132791327913,
+          "exact_percent": 31.59891598915989
+        },
+        {
+          "k": 2,
+          "substring_hits": 746,
+          "exact_hits": 730,
+          "n": 1845,
+          "substring_percent": 40.43360433604336,
+          "exact_percent": 39.56639566395664
+        },
+        {
+          "k": 3,
+          "substring_hits": 839,
+          "exact_hits": 823,
+          "n": 1845,
+          "substring_percent": 45.47425474254742,
+          "exact_percent": 44.607046070460704
+        },
+        {
+          "k": 4,
+          "substring_hits": 905,
+          "exact_hits": 888,
+          "n": 1845,
+          "substring_percent": 49.05149051490515,
+          "exact_percent": 48.13008130081301
+        },
+        {
+          "k": 5,
+          "substring_hits": 954,
+          "exact_hits": 938,
+          "n": 1845,
+          "substring_percent": 51.707317073170735,
+          "exact_percent": 50.84010840108401
+        },
+        {
+          "k": 6,
+          "substring_hits": 990,
+          "exact_hits": 973,
+          "n": 1845,
+          "substring_percent": 53.65853658536585,
+          "exact_percent": 52.737127371273715
+        },
+        {
+          "k": 7,
+          "substring_hits": 1023,
+          "exact_hits": 1005,
+          "n": 1845,
+          "substring_percent": 55.447154471544714,
+          "exact_percent": 54.47154471544715
+        },
+        {
+          "k": 8,
+          "substring_hits": 1055,
+          "exact_hits": 1035,
+          "n": 1845,
+          "substring_percent": 57.18157181571816,
+          "exact_percent": 56.09756097560975
+        },
+        {
+          "k": 9,
+          "substring_hits": 1085,
+          "exact_hits": 1066,
+          "n": 1845,
+          "substring_percent": 58.80758807588076,
+          "exact_percent": 57.77777777777778
+        },
+        {
+          "k": 10,
+          "substring_hits": 1103,
+          "exact_hits": 1086,
+          "n": 1845,
+          "substring_percent": 59.78319783197832,
+          "exact_percent": 58.86178861788618
+        },
+        {
+          "k": 11,
+          "substring_hits": 1122,
+          "exact_hits": 1103,
+          "n": 1845,
+          "substring_percent": 60.8130081300813,
+          "exact_percent": 59.78319783197832
+        },
+        {
+          "k": 12,
+          "substring_hits": 1143,
+          "exact_hits": 1125,
+          "n": 1845,
+          "substring_percent": 61.951219512195124,
+          "exact_percent": 60.97560975609756
+        },
+        {
+          "k": 13,
+          "substring_hits": 1156,
+          "exact_hits": 1139,
+          "n": 1845,
+          "substring_percent": 62.65582655826558,
+          "exact_percent": 61.734417344173444
+        },
+        {
+          "k": 14,
+          "substring_hits": 1169,
+          "exact_hits": 1152,
+          "n": 1845,
+          "substring_percent": 63.360433604336045,
+          "exact_percent": 62.4390243902439
+        },
+        {
+          "k": 15,
+          "substring_hits": 1180,
+          "exact_hits": 1165,
+          "n": 1845,
+          "substring_percent": 63.956639566395665,
+          "exact_percent": 63.143631436314365
+        },
+        {
+          "k": 16,
+          "substring_hits": 1188,
+          "exact_hits": 1173,
+          "n": 1845,
+          "substring_percent": 64.39024390243902,
+          "exact_percent": 63.577235772357724
+        },
+        {
+          "k": 17,
+          "substring_hits": 1195,
+          "exact_hits": 1179,
+          "n": 1845,
+          "substring_percent": 64.76964769647697,
+          "exact_percent": 63.90243902439025
+        },
+        {
+          "k": 18,
+          "substring_hits": 1203,
+          "exact_hits": 1187,
+          "n": 1845,
+          "substring_percent": 65.20325203252033,
+          "exact_percent": 64.3360433604336
+        },
+        {
+          "k": 19,
+          "substring_hits": 1210,
+          "exact_hits": 1194,
+          "n": 1845,
+          "substring_percent": 65.58265582655827,
+          "exact_percent": 64.71544715447155
+        },
+        {
+          "k": 20,
+          "substring_hits": 1220,
+          "exact_hits": 1203,
+          "n": 1845,
+          "substring_percent": 66.12466124661246,
+          "exact_percent": 65.20325203252033
+        },
+        {
+          "k": 21,
+          "substring_hits": 1232,
+          "exact_hits": 1215,
+          "n": 1845,
+          "substring_percent": 66.77506775067751,
+          "exact_percent": 65.85365853658537
+        },
+        {
+          "k": 22,
+          "substring_hits": 1241,
+          "exact_hits": 1222,
+          "n": 1845,
+          "substring_percent": 67.26287262872629,
+          "exact_percent": 66.23306233062331
+        },
+        {
+          "k": 23,
+          "substring_hits": 1245,
+          "exact_hits": 1226,
+          "n": 1845,
+          "substring_percent": 67.47967479674797,
+          "exact_percent": 66.44986449864498
+        },
+        {
+          "k": 24,
+          "substring_hits": 1256,
+          "exact_hits": 1237,
+          "n": 1845,
+          "substring_percent": 68.07588075880759,
+          "exact_percent": 67.04607046070461
+        },
+        {
+          "k": 25,
+          "substring_hits": 1262,
+          "exact_hits": 1242,
+          "n": 1845,
+          "substring_percent": 68.40108401084011,
+          "exact_percent": 67.3170731707317
+        },
+        {
+          "k": 26,
+          "substring_hits": 1274,
+          "exact_hits": 1253,
+          "n": 1845,
+          "substring_percent": 69.05149051490515,
+          "exact_percent": 67.91327913279133
+        },
+        {
+          "k": 27,
+          "substring_hits": 1281,
+          "exact_hits": 1260,
+          "n": 1845,
+          "substring_percent": 69.4308943089431,
+          "exact_percent": 68.29268292682927
+        },
+        {
+          "k": 28,
+          "substring_hits": 1288,
+          "exact_hits": 1266,
+          "n": 1845,
+          "substring_percent": 69.81029810298104,
+          "exact_percent": 68.6178861788618
+        },
+        {
+          "k": 29,
+          "substring_hits": 1293,
+          "exact_hits": 1271,
+          "n": 1845,
+          "substring_percent": 70.08130081300813,
+          "exact_percent": 68.88888888888889
+        },
+        {
+          "k": 30,
+          "substring_hits": 1297,
+          "exact_hits": 1275,
+          "n": 1845,
+          "substring_percent": 70.29810298102981,
+          "exact_percent": 69.10569105691057
+        },
+        {
+          "k": 31,
+          "substring_hits": 1305,
+          "exact_hits": 1283,
+          "n": 1845,
+          "substring_percent": 70.73170731707317,
+          "exact_percent": 69.53929539295393
+        },
+        {
+          "k": 32,
+          "substring_hits": 1310,
+          "exact_hits": 1288,
+          "n": 1845,
+          "substring_percent": 71.00271002710028,
+          "exact_percent": 69.81029810298104
+        },
+        {
+          "k": 33,
+          "substring_hits": 1313,
+          "exact_hits": 1291,
+          "n": 1845,
+          "substring_percent": 71.16531165311653,
+          "exact_percent": 69.97289972899729
+        },
+        {
+          "k": 34,
+          "substring_hits": 1317,
+          "exact_hits": 1294,
+          "n": 1845,
+          "substring_percent": 71.3821138211382,
+          "exact_percent": 70.13550135501355
+        },
+        {
+          "k": 35,
+          "substring_hits": 1320,
+          "exact_hits": 1297,
+          "n": 1845,
+          "substring_percent": 71.54471544715447,
+          "exact_percent": 70.29810298102981
+        }
+      ],
+      "duplicates": {
+        "question_id": {
+          "extra_rows": 2,
+          "groups": {
+            "7895": [
+              1197,
+              1499
+            ],
+            "9931": [
+              1470,
+              1473
+            ]
+          },
+          "diagnostic_keep_first": {
+            "1": 32.82691264243082,
+            "5": 51.76342919153554,
+            "10": 59.848073792729245,
+            "20": 66.14215952251763
+          }
+        },
+        "nl": {
+          "extra_rows": 42,
+          "groups": {
+            "change the line endings of a file": [
+              58,
+              442,
+              474
+            ],
+            "create a copy with unixstyle line endings": [
+              59,
+              475
+            ],
+            "dryrun  display which renames would occur without performing them": [
+              147,
+              493
+            ],
+            "upgrade installed packages to the newest available versions": [
+              179,
+              287
+            ],
+            "install a new package": [
+              182,
+              285
+            ],
+            "remove a package": [
+              184,
+              286,
+              396
+            ],
+            "list installed packages": [
+              185,
+              972,
+              1113
+            ],
+            "display help": [
+              262,
+              366,
+              532,
+              624,
+              802,
+              1033,
+              1086,
+              1371,
+              1515,
+              1593,
+              1723
+            ],
+            "display a calendar for the current month": [
+              279,
+              669
+            ],
+            "display a calendar for a specific year (4 digits)": [
+              282,
+              671
+            ],
+            "display a calendar for a specific month and year": [
+              283,
+              672
+            ],
+            "remove a user": [
+              353,
+              390
+            ],
+            "open a file": [
+              461,
+              800,
+              908,
+              1830
+            ],
+            "show help": [
+              537,
+              791,
+              1023
+            ],
+            "same as above, customize username": [
+              769,
+              1342
+            ],
+            "same as above, customize host and port": [
+              770,
+              1343
+            ],
+            "start an interactive shell session": [
+              872,
+              1236
+            ],
+            "start a repl (interactive shell)": [
+              1010,
+              1062,
+              1268,
+              1303,
+              1315,
+              1384
+            ],
+            "install a package and its dependencies": [
+              1197,
+              1499
+            ],
+            "specify an alternate dns server to query": [
+              1215,
+              1768
+            ],
+            "view documentation for the original command": [
+              1357,
+              1578,
+              1622
+            ],
+            "list installed extensions": [
+              1470,
+              1473
+            ]
+          },
+          "diagnostic_keep_first": {
+            "1": 33.55518580144204,
+            "5": 52.57903494176373,
+            "10": 60.67665002773156,
+            "20": 66.88851913477538
+          }
+        }
+      },
+      "empty_rankings": 0,
+      "ranking_length_counts": {
+        "35": 1845
+      },
+      "nonmonotonic_score_rows": [],
+      "duplicate_document_rows": [],
+      "score_ties_at20": [
+        {
+          "row": 5,
+          "question_id": "29",
+          "cmd_name": "foreman",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 32,
+          "question_id": "122",
+          "cmd_name": "dbus-daemon",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 33,
+          "question_id": "123",
+          "cmd_name": "dbus-daemon",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 23,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 92,
+          "question_id": "468",
+          "cmd_name": "useradd",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 97,
+          "question_id": "524",
+          "cmd_name": "xterm",
+          "tie_first_rank": 16,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 106,
+          "question_id": "581",
+          "cmd_name": "xclip",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 152,
+          "question_id": "830",
+          "cmd_name": "openrc",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 157,
+          "question_id": "886",
+          "cmd_name": "kpartx",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 170,
+          "question_id": "910",
+          "cmd_name": "dmidecode",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 199,
+          "question_id": "1091",
+          "cmd_name": "jobs",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 223,
+          "question_id": "1233",
+          "cmd_name": "xinput",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 224,
+          "question_id": "1238",
+          "cmd_name": "microcom",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 230,
+          "question_id": "1297",
+          "cmd_name": "sensors",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 231,
+          "question_id": "1298",
+          "cmd_name": "sensors",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 236,
+          "question_id": "1321",
+          "cmd_name": "udisksctl",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 294,
+          "question_id": "1671",
+          "cmd_name": "btrfs-scrub",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 334,
+          "question_id": "2115",
+          "cmd_name": "aspell",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 349,
+          "question_id": "2233",
+          "cmd_name": "xrandr",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 391,
+          "question_id": "2395",
+          "cmd_name": "userdel",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 394,
+          "question_id": "2451",
+          "cmd_name": "apt-get",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 435,
+          "question_id": "2611",
+          "cmd_name": "pidstat",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 463,
+          "question_id": "2760",
+          "cmd_name": "zathura",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 469,
+          "question_id": "2772",
+          "cmd_name": "sic",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 472,
+          "question_id": "2775",
+          "cmd_name": "sic",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 494,
+          "question_id": "2813",
+          "cmd_name": "rename",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 23,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 495,
+          "question_id": "2814",
+          "cmd_name": "rename",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 498,
+          "question_id": "2825",
+          "cmd_name": "x0vncserver",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 535,
+          "question_id": "3205",
+          "cmd_name": "nm",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 536,
+          "question_id": "3206",
+          "cmd_name": "nm",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 552,
+          "question_id": "3249",
+          "cmd_name": "erl",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 567,
+          "question_id": "3357",
+          "cmd_name": "delta",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 571,
+          "question_id": "3394",
+          "cmd_name": "ts",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 586,
+          "question_id": "3573",
+          "cmd_name": "phpcbf",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 605,
+          "question_id": "3637",
+          "cmd_name": "ghdl",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 23,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 651,
+          "question_id": "3890",
+          "cmd_name": "pip",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 670,
+          "question_id": "3982",
+          "cmd_name": "jcal",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 688,
+          "question_id": "4214",
+          "cmd_name": "ack",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 702,
+          "question_id": "4280",
+          "cmd_name": "st-util",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 731,
+          "question_id": "4402",
+          "cmd_name": "zfs",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 763,
+          "question_id": "4653",
+          "cmd_name": "read",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 767,
+          "question_id": "4657",
+          "cmd_name": "read",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 785,
+          "question_id": "4786",
+          "cmd_name": "phpize",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 805,
+          "question_id": "4889",
+          "cmd_name": "more",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 809,
+          "question_id": "4905",
+          "cmd_name": "go-list",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 846,
+          "question_id": "5191",
+          "cmd_name": "ansible-playbook",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 865,
+          "question_id": "5278",
+          "cmd_name": "msbuild",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 866,
+          "question_id": "5279",
+          "cmd_name": "msbuild",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 872,
+          "question_id": "5288",
+          "cmd_name": "xonsh",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 877,
+          "question_id": "5293",
+          "cmd_name": "xonsh",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 882,
+          "question_id": "5298",
+          "cmd_name": "badblocks",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 884,
+          "question_id": "5308",
+          "cmd_name": "go-get",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 890,
+          "question_id": "5357",
+          "cmd_name": "spark",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 904,
+          "question_id": "5398",
+          "cmd_name": "apg",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 916,
+          "question_id": "5525",
+          "cmd_name": "ipfs",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 918,
+          "question_id": "5527",
+          "cmd_name": "ipfs",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 933,
+          "question_id": "5590",
+          "cmd_name": "inkscape",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 24,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 957,
+          "question_id": "5657",
+          "cmd_name": "redis-server",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 990,
+          "question_id": "6048",
+          "cmd_name": "objdump",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1007,
+          "question_id": "6152",
+          "cmd_name": "zstd",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1025,
+          "question_id": "6330",
+          "cmd_name": "jobs",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": true,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1030,
+          "question_id": "6404",
+          "cmd_name": "raco",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1039,
+          "question_id": "6419",
+          "cmd_name": "rar",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1046,
+          "question_id": "6464",
+          "cmd_name": "dotnet-build",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1050,
+          "question_id": "6520",
+          "cmd_name": "exa",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1072,
+          "question_id": "6640",
+          "cmd_name": "boot",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1077,
+          "question_id": "6683",
+          "cmd_name": "pdftk",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1078,
+          "question_id": "6684",
+          "cmd_name": "pdftk",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1080,
+          "question_id": "6757",
+          "cmd_name": "qdbus",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1093,
+          "question_id": "6837",
+          "cmd_name": "fc",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1103,
+          "question_id": "7002",
+          "cmd_name": "phpdox",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1131,
+          "question_id": "7170",
+          "cmd_name": "pdftocairo",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1132,
+          "question_id": "7171",
+          "cmd_name": "pdftocairo",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1156,
+          "question_id": "7519",
+          "cmd_name": "rabin2",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1160,
+          "question_id": "7565",
+          "cmd_name": "stl2gts",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1161,
+          "question_id": "7566",
+          "cmd_name": "stl2gts",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 25,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1166,
+          "question_id": "7600",
+          "cmd_name": "mocha",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1174,
+          "question_id": "7658",
+          "cmd_name": "tlmgr",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1204,
+          "question_id": "8034",
+          "cmd_name": "astyle",
+          "tie_first_rank": 17,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1220,
+          "question_id": "8059",
+          "cmd_name": "clementine",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1224,
+          "question_id": "8063",
+          "cmd_name": "clementine",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1236,
+          "question_id": "8223",
+          "cmd_name": "dash",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1257,
+          "question_id": "8360",
+          "cmd_name": "qemu",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1285,
+          "question_id": "8500",
+          "cmd_name": "lsof",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1296,
+          "question_id": "8566",
+          "cmd_name": "docker-stats",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1298,
+          "question_id": "8568",
+          "cmd_name": "tlmgr",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1300,
+          "question_id": "8570",
+          "cmd_name": "tlmgr",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1306,
+          "question_id": "8627",
+          "cmd_name": "scheme",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1321,
+          "question_id": "8921",
+          "cmd_name": "avrdude",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1322,
+          "question_id": "8922",
+          "cmd_name": "avrdude",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1361,
+          "question_id": "9184",
+          "cmd_name": "puppet-agent",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1362,
+          "question_id": "9185",
+          "cmd_name": "puppet-agent",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1374,
+          "question_id": "9360",
+          "cmd_name": "wasm2wat",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1380,
+          "question_id": "9455",
+          "cmd_name": "kak",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1389,
+          "question_id": "9470",
+          "cmd_name": "carp",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1390,
+          "question_id": "9509",
+          "cmd_name": "weasyprint",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 24,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1400,
+          "question_id": "9574",
+          "cmd_name": "streamlink",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1402,
+          "question_id": "9576",
+          "cmd_name": "streamlink",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1413,
+          "question_id": "9647",
+          "cmd_name": "dircolors",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1424,
+          "question_id": "9731",
+          "cmd_name": "who",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1438,
+          "question_id": "9799",
+          "cmd_name": "ffmpeg",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1462,
+          "question_id": "9894",
+          "cmd_name": "tcpdump",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1465,
+          "question_id": "9904",
+          "cmd_name": "terraform",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1477,
+          "question_id": "9948",
+          "cmd_name": "now",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1505,
+          "question_id": "10123",
+          "cmd_name": "tlmgr",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1530,
+          "question_id": "10327",
+          "cmd_name": "hub",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1543,
+          "question_id": "10405",
+          "cmd_name": "tlmgr",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1550,
+          "question_id": "10434",
+          "cmd_name": "docker-cp",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1551,
+          "question_id": "10435",
+          "cmd_name": "docker-cp",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1601,
+          "question_id": "10710",
+          "cmd_name": "git-restore",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 23,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1604,
+          "question_id": "10713",
+          "cmd_name": "git-restore",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1614,
+          "question_id": "10737",
+          "cmd_name": "dirs",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1651,
+          "question_id": "11025",
+          "cmd_name": "cut",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1654,
+          "question_id": "11028",
+          "cmd_name": "cut",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1657,
+          "question_id": "11054",
+          "cmd_name": "lb",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1687,
+          "question_id": "11150",
+          "cmd_name": "nbtscan",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1697,
+          "question_id": "11164",
+          "cmd_name": "kubeadm",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 25,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1701,
+          "question_id": "11168",
+          "cmd_name": "terraform",
+          "tie_first_rank": 16,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1704,
+          "question_id": "11171",
+          "cmd_name": "terraform",
+          "tie_first_rank": 17,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1717,
+          "question_id": "11286",
+          "cmd_name": "docker-commit",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1728,
+          "question_id": "11316",
+          "cmd_name": "abduco",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1732,
+          "question_id": "11320",
+          "cmd_name": "sshfs",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1753,
+          "question_id": "11410",
+          "cmd_name": "tree",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1767,
+          "question_id": "11453",
+          "cmd_name": "host",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1782,
+          "question_id": "11517",
+          "cmd_name": "bc",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 1794,
+          "question_id": "11637",
+          "cmd_name": "cppcheck",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 1838,
+          "question_id": "11850",
+          "cmd_name": "kdeconnect-cli",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 23,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        }
+      ],
+      "raw_upstream_evaluator_stdout": "0.328\t0.404\t0.455\t0.491\t0.517\t0.537\t0.554\t0.572\t0.588\t0.598\t0.608\t0.620\t0.627\t0.634\t0.640\t0.644\t0.648\t0.652\t0.656\t0.661\t0.668\t0.673\t0.675\t0.681\t0.684\t0.691\t0.694\t0.698\t0.701\t0.703\t0.707\t0.710\t0.712\t0.714\t0.715\t\n"
+    },
+    "test": {
+      "n": 928,
+      "released_seed_and_oracle_byte_match": true,
+      "row_alignment": true,
+      "upstream_evaluator_agreement": true,
+      "cutoffs": [
+        {
+          "k": 1,
+          "substring_hits": 299,
+          "exact_hits": 266,
+          "n": 928,
+          "substring_percent": 32.2198275862069,
+          "exact_percent": 28.663793103448278
+        },
+        {
+          "k": 2,
+          "substring_hits": 378,
+          "exact_hits": 343,
+          "n": 928,
+          "substring_percent": 40.73275862068966,
+          "exact_percent": 36.96120689655172
+        },
+        {
+          "k": 3,
+          "substring_hits": 416,
+          "exact_hits": 383,
+          "n": 928,
+          "substring_percent": 44.827586206896555,
+          "exact_percent": 41.27155172413793
+        },
+        {
+          "k": 4,
+          "substring_hits": 440,
+          "exact_hits": 404,
+          "n": 928,
+          "substring_percent": 47.41379310344828,
+          "exact_percent": 43.53448275862069
+        },
+        {
+          "k": 5,
+          "substring_hits": 469,
+          "exact_hits": 435,
+          "n": 928,
+          "substring_percent": 50.53879310344828,
+          "exact_percent": 46.875
+        },
+        {
+          "k": 6,
+          "substring_hits": 487,
+          "exact_hits": 450,
+          "n": 928,
+          "substring_percent": 52.47844827586207,
+          "exact_percent": 48.491379310344826
+        },
+        {
+          "k": 7,
+          "substring_hits": 499,
+          "exact_hits": 462,
+          "n": 928,
+          "substring_percent": 53.77155172413793,
+          "exact_percent": 49.78448275862069
+        },
+        {
+          "k": 8,
+          "substring_hits": 517,
+          "exact_hits": 479,
+          "n": 928,
+          "substring_percent": 55.71120689655172,
+          "exact_percent": 51.616379310344826
+        },
+        {
+          "k": 9,
+          "substring_hits": 528,
+          "exact_hits": 489,
+          "n": 928,
+          "substring_percent": 56.89655172413793,
+          "exact_percent": 52.69396551724138
+        },
+        {
+          "k": 10,
+          "substring_hits": 542,
+          "exact_hits": 504,
+          "n": 928,
+          "substring_percent": 58.4051724137931,
+          "exact_percent": 54.310344827586206
+        },
+        {
+          "k": 11,
+          "substring_hits": 553,
+          "exact_hits": 513,
+          "n": 928,
+          "substring_percent": 59.59051724137931,
+          "exact_percent": 55.2801724137931
+        },
+        {
+          "k": 12,
+          "substring_hits": 564,
+          "exact_hits": 525,
+          "n": 928,
+          "substring_percent": 60.775862068965516,
+          "exact_percent": 56.57327586206897
+        },
+        {
+          "k": 13,
+          "substring_hits": 571,
+          "exact_hits": 532,
+          "n": 928,
+          "substring_percent": 61.5301724137931,
+          "exact_percent": 57.327586206896555
+        },
+        {
+          "k": 14,
+          "substring_hits": 579,
+          "exact_hits": 539,
+          "n": 928,
+          "substring_percent": 62.39224137931034,
+          "exact_percent": 58.081896551724135
+        },
+        {
+          "k": 15,
+          "substring_hits": 583,
+          "exact_hits": 545,
+          "n": 928,
+          "substring_percent": 62.82327586206897,
+          "exact_percent": 58.72844827586207
+        },
+        {
+          "k": 16,
+          "substring_hits": 588,
+          "exact_hits": 551,
+          "n": 928,
+          "substring_percent": 63.36206896551724,
+          "exact_percent": 59.375
+        },
+        {
+          "k": 17,
+          "substring_hits": 594,
+          "exact_hits": 557,
+          "n": 928,
+          "substring_percent": 64.00862068965517,
+          "exact_percent": 60.02155172413793
+        },
+        {
+          "k": 18,
+          "substring_hits": 599,
+          "exact_hits": 562,
+          "n": 928,
+          "substring_percent": 64.54741379310344,
+          "exact_percent": 60.560344827586206
+        },
+        {
+          "k": 19,
+          "substring_hits": 603,
+          "exact_hits": 565,
+          "n": 928,
+          "substring_percent": 64.97844827586206,
+          "exact_percent": 60.883620689655174
+        },
+        {
+          "k": 20,
+          "substring_hits": 607,
+          "exact_hits": 569,
+          "n": 928,
+          "substring_percent": 65.40948275862068,
+          "exact_percent": 61.314655172413794
+        },
+        {
+          "k": 21,
+          "substring_hits": 608,
+          "exact_hits": 570,
+          "n": 928,
+          "substring_percent": 65.51724137931035,
+          "exact_percent": 61.422413793103445
+        },
+        {
+          "k": 22,
+          "substring_hits": 609,
+          "exact_hits": 574,
+          "n": 928,
+          "substring_percent": 65.625,
+          "exact_percent": 61.85344827586207
+        },
+        {
+          "k": 23,
+          "substring_hits": 614,
+          "exact_hits": 577,
+          "n": 928,
+          "substring_percent": 66.16379310344827,
+          "exact_percent": 62.17672413793103
+        },
+        {
+          "k": 24,
+          "substring_hits": 623,
+          "exact_hits": 586,
+          "n": 928,
+          "substring_percent": 67.13362068965517,
+          "exact_percent": 63.14655172413793
+        },
+        {
+          "k": 25,
+          "substring_hits": 627,
+          "exact_hits": 588,
+          "n": 928,
+          "substring_percent": 67.5646551724138,
+          "exact_percent": 63.36206896551724
+        },
+        {
+          "k": 26,
+          "substring_hits": 629,
+          "exact_hits": 591,
+          "n": 928,
+          "substring_percent": 67.78017241379311,
+          "exact_percent": 63.685344827586206
+        },
+        {
+          "k": 27,
+          "substring_hits": 630,
+          "exact_hits": 592,
+          "n": 928,
+          "substring_percent": 67.88793103448276,
+          "exact_percent": 63.793103448275865
+        },
+        {
+          "k": 28,
+          "substring_hits": 635,
+          "exact_hits": 598,
+          "n": 928,
+          "substring_percent": 68.42672413793103,
+          "exact_percent": 64.4396551724138
+        },
+        {
+          "k": 29,
+          "substring_hits": 645,
+          "exact_hits": 608,
+          "n": 928,
+          "substring_percent": 69.50431034482759,
+          "exact_percent": 65.51724137931035
+        },
+        {
+          "k": 30,
+          "substring_hits": 649,
+          "exact_hits": 612,
+          "n": 928,
+          "substring_percent": 69.9353448275862,
+          "exact_percent": 65.94827586206897
+        },
+        {
+          "k": 31,
+          "substring_hits": 651,
+          "exact_hits": 614,
+          "n": 928,
+          "substring_percent": 70.15086206896552,
+          "exact_percent": 66.16379310344827
+        },
+        {
+          "k": 32,
+          "substring_hits": 653,
+          "exact_hits": 617,
+          "n": 928,
+          "substring_percent": 70.36637931034483,
+          "exact_percent": 66.48706896551724
+        },
+        {
+          "k": 33,
+          "substring_hits": 658,
+          "exact_hits": 622,
+          "n": 928,
+          "substring_percent": 70.90517241379311,
+          "exact_percent": 67.02586206896552
+        },
+        {
+          "k": 34,
+          "substring_hits": 662,
+          "exact_hits": 625,
+          "n": 928,
+          "substring_percent": 71.33620689655173,
+          "exact_percent": 67.34913793103448
+        },
+        {
+          "k": 35,
+          "substring_hits": 665,
+          "exact_hits": 628,
+          "n": 928,
+          "substring_percent": 71.65948275862068,
+          "exact_percent": 67.67241379310344
+        }
+      ],
+      "duplicates": {
+        "question_id": {
+          "extra_rows": 5,
+          "groups": {
+            "3740": [
+              336,
+              745
+            ],
+            "4737": [
+              377,
+              748
+            ],
+            "7057": [
+              547,
+              812
+            ],
+            "8077": [
+              596,
+              747
+            ],
+            "9530": [
+              746,
+              877
+            ]
+          },
+          "diagnostic_keep_first": {
+            "1": 32.17768147345612,
+            "5": 50.4875406283857,
+            "10": 58.28819068255688,
+            "20": 65.33044420368364
+          }
+        },
+        "nl": {
+          "extra_rows": 16,
+          "groups": {
+            "display the routing table": [
+              100,
+              174
+            ],
+            "display help": [
+              147,
+              230,
+              495
+            ],
+            "display version": [
+              148,
+              283,
+              645
+            ],
+            "exit": [
+              303,
+              718
+            ],
+            "display help about environment variables that can be used with `gh`": [
+              336,
+              745
+            ],
+            "open a file": [
+              353,
+              577,
+              711
+            ],
+            "display help about using `gh` with mintty": [
+              377,
+              748
+            ],
+            "open a subreddit": [
+              433,
+              457
+            ],
+            "list currently running docker containers": [
+              504,
+              780
+            ],
+            "display a list of all available commands": [
+              547,
+              812
+            ],
+            "view documentation for the original command": [
+              554,
+              836
+            ],
+            "display help about formatting json output from `gh` using `jq`": [
+              596,
+              747
+            ],
+            "display a markdown reference of all `gh` commands": [
+              746,
+              877
+            ]
+          },
+          "diagnostic_keep_first": {
+            "1": 32.45614035087719,
+            "5": 50.76754385964912,
+            "10": 58.66228070175438,
+            "20": 65.78947368421052
+          }
+        }
+      },
+      "empty_rankings": 0,
+      "ranking_length_counts": {
+        "35": 928
+      },
+      "nonmonotonic_score_rows": [],
+      "duplicate_document_rows": [],
+      "score_ties_at20": [
+        {
+          "row": 1,
+          "question_id": "22",
+          "cmd_name": "ipcrm",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 6,
+          "question_id": "27",
+          "cmd_name": "ipcrm",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 13,
+          "question_id": "86",
+          "cmd_name": "readelf",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 31,
+          "question_id": "200",
+          "cmd_name": "sbatch",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 23,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 37,
+          "question_id": "256",
+          "cmd_name": "ctr",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 78,
+          "question_id": "651",
+          "cmd_name": "lspci",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 23,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 79,
+          "question_id": "652",
+          "cmd_name": "lspci",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 23,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 85,
+          "question_id": "799",
+          "cmd_name": "fallocate",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 105,
+          "question_id": "955",
+          "cmd_name": "ip-route",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 114,
+          "question_id": "1161",
+          "cmd_name": "legit",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 145,
+          "question_id": "1597",
+          "cmd_name": "pi",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 170,
+          "question_id": "1801",
+          "cmd_name": "zgrep",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 177,
+          "question_id": "1826",
+          "cmd_name": "ip",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 23,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 191,
+          "question_id": "1931",
+          "cmd_name": "ctrlaltdel",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 202,
+          "question_id": "2031",
+          "cmd_name": "ncat",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 223,
+          "question_id": "2285",
+          "cmd_name": "needrestart",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 273,
+          "question_id": "2950",
+          "cmd_name": "playerctl",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 282,
+          "question_id": "3020",
+          "cmd_name": "upower",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 301,
+          "question_id": "3292",
+          "cmd_name": "lynx",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 303,
+          "question_id": "3294",
+          "cmd_name": "lynx",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 306,
+          "question_id": "3303",
+          "cmd_name": "nasm",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 332,
+          "question_id": "3671",
+          "cmd_name": "ogr2ogr",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 24,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 340,
+          "question_id": "3843",
+          "cmd_name": "cmake",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 341,
+          "question_id": "3844",
+          "cmd_name": "cmake",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 342,
+          "question_id": "3845",
+          "cmd_name": "cmake",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 347,
+          "question_id": "3938",
+          "cmd_name": "elixir",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 373,
+          "question_id": "4725",
+          "cmd_name": "glib-compile-resources",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 374,
+          "question_id": "4726",
+          "cmd_name": "glib-compile-resources",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 405,
+          "question_id": "5098",
+          "cmd_name": "rbash",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 415,
+          "question_id": "5186",
+          "cmd_name": "sccmap",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 23,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 429,
+          "question_id": "5580",
+          "cmd_name": "asciidoctor",
+          "tie_first_rank": 17,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 432,
+          "question_id": "5620",
+          "cmd_name": "rtv",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 444,
+          "question_id": "5805",
+          "cmd_name": "paste",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 466,
+          "question_id": "6217",
+          "cmd_name": "git-lfs",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 476,
+          "question_id": "6367",
+          "cmd_name": "git-stripspace",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 480,
+          "question_id": "6386",
+          "cmd_name": "opam",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 547,
+          "question_id": "7057",
+          "cmd_name": "php",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 549,
+          "question_id": "7059",
+          "cmd_name": "php",
+          "tie_first_rank": 16,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 572,
+          "question_id": "7648",
+          "cmd_name": "pngcheck",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 574,
+          "question_id": "7650",
+          "cmd_name": "pngcheck",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 604,
+          "question_id": "8264",
+          "cmd_name": "find",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 609,
+          "question_id": "8293",
+          "cmd_name": "jp2a",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 612,
+          "question_id": "8296",
+          "cmd_name": "git-ignore-io",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 619,
+          "question_id": "8535",
+          "cmd_name": "git-tag",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 632,
+          "question_id": "8649",
+          "cmd_name": "gofmt",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 23,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 675,
+          "question_id": "8947",
+          "cmd_name": "iconv",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 677,
+          "question_id": "8953",
+          "cmd_name": "xz",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 678,
+          "question_id": "8954",
+          "cmd_name": "xz",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 691,
+          "question_id": "9013",
+          "cmd_name": "man",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": true,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 698,
+          "question_id": "9052",
+          "cmd_name": "expand",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 702,
+          "question_id": "9108",
+          "cmd_name": "fastboot",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 718,
+          "question_id": "9126",
+          "cmd_name": "less",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 719,
+          "question_id": "9292",
+          "cmd_name": "mupdf",
+          "tie_first_rank": 18,
+          "tie_last_retained_rank": 23,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 721,
+          "question_id": "9294",
+          "cmd_name": "mupdf",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 738,
+          "question_id": "9491",
+          "cmd_name": "gh-workflow",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 758,
+          "question_id": "9589",
+          "cmd_name": "scp",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 812,
+          "question_id": "7057",
+          "cmd_name": "php",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 847,
+          "question_id": "10872",
+          "cmd_name": "ldapsearch",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 883,
+          "question_id": "11233",
+          "cmd_name": "asdf",
+          "tie_first_rank": 17,
+          "tie_last_retained_rank": 22,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 888,
+          "question_id": "11238",
+          "cmd_name": "asdf",
+          "tie_first_rank": 20,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        },
+        {
+          "row": 912,
+          "question_id": "11775",
+          "cmd_name": "lpass",
+          "tie_first_rank": 19,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": true
+        },
+        {
+          "row": 917,
+          "question_id": "11884",
+          "cmd_name": "bastet",
+          "tie_first_rank": 16,
+          "tie_last_retained_rank": 21,
+          "tie_reaches_truncation": false,
+          "substring_gold_in_tie": false,
+          "substring_gold_before_tie": false
+        }
+      ],
+      "raw_upstream_evaluator_stdout": "0.322\t0.407\t0.448\t0.474\t0.505\t0.525\t0.538\t0.557\t0.569\t0.584\t0.596\t0.608\t0.615\t0.624\t0.628\t0.634\t0.640\t0.645\t0.650\t0.654\t0.655\t0.656\t0.662\t0.671\t0.676\t0.678\t0.679\t0.684\t0.695\t0.699\t0.702\t0.704\t0.709\t0.713\t0.717\t\n"
+    }
+  },
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "model_api_calls": 0
+}
