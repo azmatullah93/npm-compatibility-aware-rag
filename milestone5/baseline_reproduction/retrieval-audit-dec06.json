@@ -1,0 +1,81 @@
+{
+  "scope": "Official retrieval component only",
+  "splits": {
+    "dev": {
+      "queries": 1845,
+      "scores": {
+        "1": {
+          "upstream_substring": 0.32791327913279134,
+          "exact_command": 0.3159891598915989
+        },
+        "5": {
+          "upstream_substring": 0.5170731707317073,
+          "exact_command": 0.50840108401084
+        },
+        "10": {
+          "upstream_substring": 0.5978319783197832,
+          "exact_command": 0.5886178861788618
+        },
+        "20": {
+          "upstream_substring": 0.6612466124661247,
+          "exact_command": 0.6520325203252032
+        }
+      }
+    },
+    "test": {
+      "queries": 928,
+      "scores": {
+        "1": {
+          "upstream_substring": 0.32219827586206895,
+          "exact_command": 0.28663793103448276
+        },
+        "5": {
+          "upstream_substring": 0.5053879310344828,
+          "exact_command": 0.46875
+        },
+        "10": {
+          "upstream_substring": 0.584051724137931,
+          "exact_command": 0.5431034482758621
+        },
+        "20": {
+          "upstream_substring": 0.6540948275862069,
+          "exact_command": 0.6131465517241379
+        }
+      }
+    }
+  },
+  "sha256": {
+    "upstream-commit.txt": "23277ba7a031488389d9d8a93b286c4dca48395b07a6029f7749e1df19dbe7fe",
+    "image-digests.txt": "d4a94eace471aa07cd32611d2ab2d403944c2977844bb41d6819aef7a84e9afb",
+    "retrieval-cpu.log": "1428f0e97a3b209c633144b8bd7c148bb3ef395e2bf412137d87925b34115033",
+    "retrieval-dev-cpu.log": "de6aa65b1d67340dcb45b472c0ec7f30dd3a001dcee06762a139d08ba3d95a88",
+    "run-cpu/environment-cpu.txt": "c704bcabdd1d7fb8432d280d6b015e3b10ae7ff4119599bd610ceb0ab2e99094",
+    "run-cpu/data/tldr/cmd_dev.full.bash_man_whole.nl.manual.json": "19b155e53342fa7e97a09cace16e2ad7219fb0c2c786ec2931061eed9458040e",
+    "run-cpu/data/tldr/cmd_dev.full.bash_man_whole.nl.manual.r2-bash_man_para.json": "acb3ca9a955cf1d3fab895dfbf4ce1c2e86b55ebabe5193f1cd8577b759967ef",
+    "run-cpu/data/tldr/cmd_dev.oracle_man.full.json": "c2bb852f34fab6408235070b3a93023afe2d47ba3213dba94d5bcfccc22b3b29",
+    "run-cpu/data/tldr/cmd_dev.seed.json": "6b219bb88ded744e6c5053bce42453330305dc4d38ac68cafedfa0b3a319ad7d",
+    "run-cpu/data/tldr/cmd_test.full.bash_man_whole.nl.manual.json": "f8656d9e48377661c9b1fd5b9df87b32c54d22ce280c23b39b0086f22f1a5542",
+    "run-cpu/data/tldr/cmd_test.full.bash_man_whole.nl.manual.r2-bash_man_para.json": "46bc59367d860a62167b2509ff06d712b28fe9515f9e89ec2bdeca56abe212d8",
+    "run-cpu/data/tldr/cmd_test.oracle_man.full.json": "1893b8dcab0051f3317e6c3b31f6797b7bef33282182ac17743aa09b3d62524d",
+    "run-cpu/data/tldr/cmd_test.seed.json": "75d319267d89519e161859d9b465be5cccc0d5d537de5cbfdc23b0f6ecf3e1d8",
+    "run-cpu/data/tldr/cmd_train.oracle_man.full.json": "5cdfc3411902bf202e73add560fbdf3ac06e12535af398fa12c3a8603aaed7ae",
+    "run-cpu/data/tldr/cmd_train.seed.json": "ab9d152d959992274d3263606d426e2df5cec332730ee71b2703da926c9d8adc",
+    "run-cpu/data/tldr/fid.cmd_dev.codet5.t10.json": "b1146824ee3b17a0efee550b77d5e1c3e460a97bdd82eeccde02ba53eef41b5d",
+    "run-cpu/data/tldr/fid.cmd_model_select.codet5.t10.json": "dfae202fa5bcc9589c56b6c3dfdfb302da00ccce053251bf9068f809e615dd44",
+    "run-cpu/data/tldr/fid.cmd_test.codet5.t10.json": "e183e5abcbce3a06908e63f482e5cd3032c69540b245a956d4f3aab6e8737d3d",
+    "run-cpu/data/tldr/fid.cmd_train.codet5.t10.json": "afaa15935164155d810105edfd7628e7bd38f267cc452f1f5eaa7a6429f70f95",
+    "run-cpu/data/tldr/manual_all_raw.json": "3dca1c60fd8cb0e9909edbf20a59c6b6c344198db613cef2615c840898fdda13",
+    "run-cpu/data/tldr/manual_section.json": "fd0e7ee1157a354b0bac0f97e424b7ad3c67c7d75c59e78c39e396c8e31fa18b",
+    "run-cpu/data/tldr/tldr_docs.json": "fd0e7ee1157a354b0bac0f97e424b7ad3c67c7d75c59e78c39e396c8e31fa18b",
+    "run-cpu/retriever/bm25/indexer.py": "4adc9c20c13e4e55f121d5519bed5db8584aeeedbbfbedd1537759d66a522337",
+    "run-cpu/retriever/bm25/main.py": "8318091c8ceab392c69de262b850bcef071530047f496e0b9440586e71993c1f",
+    "run-cpu/retriever/eval.py": "abe57116106218cd2adbe3515be61171216d45d1a7a5e5190c0ca6fc1bef942e",
+    "run-cpu/retriever/simcse/arguments.py": "68dca39c8d9e3853dc0b5dd69ca70b9df504f452ff612e2cf765715181a51969",
+    "run-cpu/retriever/simcse/data_utils.py": "75b9789117c3ebc115b71b439db606b5c599c3f6c5b54cfa1bb50f648ab1a4aa",
+    "run-cpu/retriever/simcse/model.py": "f819c0bbe6275ec81fff591ec3b507d0979ac71fa60e80817a0230f307e4be3e",
+    "run-cpu/retriever/simcse/run_inference.py": "ee7a9a085bf1f7bda6ad26503ae18c71517b7006367b7e4c15f089dba7457158",
+    "run-cpu/retriever/simcse/run_train.py": "672148fcbd09f60a9a52b39f5afd1927dc46eda97da68c067100e671eccc09a6",
+    "run-cpu/retriever/simcse/trainers.py": "44da1b62499655648586318b10b6a97502ac76e28620be020b80b70ab06e9ada",
+    "run-cpu/retriever/simcse/utils.py": "8fd544133837019c6ee0aec30c041e8be5a44cd198bd1f8329de6349558b32cc"
+  }
+}

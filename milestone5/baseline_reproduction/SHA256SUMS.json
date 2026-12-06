@@ -1,0 +1,14 @@
+{
+  ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+  "dev-stage1-rankings.json.gz": "808d48bab930204ee6e5be5a89d317d59c8421e5a0993a2cfdd845ecb01cfbb4",
+  "dev-stage2-rankings.json.gz": "690a314b084a94331258e3adda689b2636422fb5c524370188e2fd69c92df247",
+  "environment-cpu.txt": "c704bcabdd1d7fb8432d280d6b015e3b10ae7ff4119599bd610ceb0ab2e99094",
+  "image-digests.txt": "d4a94eace471aa07cd32611d2ab2d403944c2977844bb41d6819aef7a84e9afb",
+  "README.md": "175426d88fd1c74babdc82125e856b6b9a38911869717f4fbb1129fae5871747",
+  "retrieval-audit-dec06.json": "7e770db0326297db6a2926c380837d7965bceb3bbc5112d1157315fe06d47bc1",
+  "retrieval-cpu.log": "1428f0e97a3b209c633144b8bd7c148bb3ef395e2bf412137d87925b34115033",
+  "retrieval-dev-cpu.log": "de6aa65b1d67340dcb45b472c0ec7f30dd3a001dcee06762a139d08ba3d95a88",
+  "test-stage1-rankings.json.gz": "19fa948429918aaa5ff042b4c97e0e2faa7c1f48abcabfaf7368c05a463c413a",
+  "test-stage2-rankings.json.gz": "35b3e86ed6ec98b5bc2d49594202b6bae17df664c51af5796d2d37dc48a8ce36",
+  "upstream-commit.txt": "23277ba7a031488389d9d8a93b286c4dca48395b07a6029f7749e1df19dbe7fe"
+}

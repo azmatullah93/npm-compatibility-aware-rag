@@ -1,0 +1,67 @@
+{
+  "status": "complete",
+  "experiment": "metadata-decision-stress-v1",
+  "model_api_calls": 0,
+  "started_at_utc": "2026-12-06T09:44:11.350694+00:00",
+  "completed_at_utc": "2026-12-06T09:44:29.453746+00:00",
+  "tasks": 42,
+  "documents": 39,
+  "api_families": 21,
+  "trial_rows": 40320,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "baseline_rows_matched": 252,
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "dependencies": {
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  },
+  "inputs_sha256": {
+    "milestone3/documents.json": "610502ea39e6a781fa56d3b6d2d9f7bc540bdab720ac732a329f4fed08cb93fe",
+    "milestone3/tasks.json": "7f8d39c81ca88d22a429d5cc9540f152765b2c4ab04d1265fd592cf4e4b72ac2",
+    "milestone3/summary.json": "2d5a6f481456124832c747ff47077aa7546f72dcf11d8f701cdd00cc30df0bc3",
+    "milestone3/retrieval_results.csv": "cf5add70c7a378085364dde853f6e75e286360ade7035322f8ebeab74ea6eb51",
+    "src/retrieval.py": "1ed310b08ea6d1ac9edcee116f7c9e63e7c7c59ac3e6b712e691f05031764372",
+    "src/dense_retrieval.py": "59b1ec7c8993cd523cb50e194e41ede40e4a76e88e5c2ed4b1822dcf7aa56189",
+    "milestone3/api_compatibility.py": "629335078cac37048a5d6334a781dd8f234ec09de56096c3dd77ecfbf4b7b8ca"
+  },
+  "patch_sha256": {
+    ".gitattributes": "51a0f1dbaaa9871fe41cd0d601d88cfbc1965067ba3ac28767f82a7c27133791",
+    "expected_inputs.json": "ae0babad588cd720df551cb55d6a080a3a6e5ddd3e5f6a71bab70730012c6d03",
+    "run.py": "800246c326bfdbbf44ff926ef1184cbd6f9b48817773f2dc33a1e0208bc5f530",
+    "SPEC.md": "e7339041d6e8742427afe6e3bdbaa85ace84f012d7b461ddb4455bf5e670dd9b",
+    "test_robustness.py": "f603c20d519e2b8e5b5f55a32c9760e86d83433dc5fbf103bca87fe6b6ebe1dc"
+  },
+  "outputs_sha256": {
+    "latency.csv": "632a2f8f2928e7c4861835ecc5e4b3270cddf63e2204e134b2514219f1faa380",
+    "latency_summary.csv": "57e738a3f37460f796dd4ab55d3fc2a6601d4ee84c62465db9d246e61487d989",
+    "paired_range_minus_exact.csv": "6a33e6e54b167154430e121003df98597e26553492f1c54c074277caf0d5b037",
+    "perturbations.json": "e33990f28d070e087932af11165d74968e13a3daa3da01ccf0baab3fb8409abd",
+    "per_seed.csv": "d8b858f365de64a9b661927255b60891ab44c9f2eb01211a41706815b0326790",
+    "summary.csv": "28a0f49dd96ee22ddfb59d0a953afc6aed034608e34f8c0b1a60a08f63b23aaf",
+    "trials.csv": "0d7ee7dccb1094582bef581948fc09a968eb129d5d911c2c35f86f7edd97236f"
+  },
+  "interpretation": "Exploratory synthetic metadata stress; seed intervals are not population confidence intervals. Original author ranges are not independent ground truth."
+}
