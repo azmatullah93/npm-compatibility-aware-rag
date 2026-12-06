@@ -1,0 +1,111 @@
+{
+  "scope": "Primary frozen evaluation and separate post-hoc naming sensitivity",
+  "summary": {
+    "primary": {
+      "none": {
+        "passes": 7,
+        "trials": 12
+      },
+      "unconstrained": {
+        "passes": 10,
+        "trials": 12
+      },
+      "exact": {
+        "passes": 11,
+        "trials": 12
+      },
+      "range": {
+        "passes": 10,
+        "trials": 12
+      },
+      "oracle": {
+        "passes": 10,
+        "trials": 12
+      }
+    },
+    "name_sensitivity": {
+      "none": {
+        "passes": 8,
+        "trials": 12
+      },
+      "unconstrained": {
+        "passes": 11,
+        "trials": 12
+      },
+      "exact": {
+        "passes": 12,
+        "trials": 12
+      },
+      "range": {
+        "passes": 12,
+        "trials": 12
+      },
+      "oracle": {
+        "passes": 11,
+        "trials": 12
+      }
+    }
+  },
+  "controls_expected_outcomes_matched": 42,
+  "node_image_digests_at_archive_time": [
+    "node@sha256:048ed02c5fd52e86fda6fbd2f6a76cf0d4492fd6c6fee9e2c463ed5108da0e34"
+  ],
+  "image_note": "Observed at archival time, not independently captured at execution time",
+  "files_sha256": {
+    "primary/all_generated.jsonl": "0bfaa9711898e54b44ad7f8edd534fd4a39a538ede7bba69b330a3fd496cde64",
+    "primary/evaluation-protocol.json": "fd6053ffd2fd2d77c59db8c576ebb77ad99384d6c6890cb7acb527965f54b505",
+    "primary/exact.jsonl": "5edf5f7024def707853bfef92e50051cce29d4fc69463fc7f3093e7eaebd67f0",
+    "primary/execution-results.json": "bb7c26e583cd85698db1bbdca22b7df86074800431641b034d78302d81ea4f98",
+    "primary/frozen-prompts.json": "0f0810a42d1cf51bfcc72b806f6596538a02e731b63f5d55d592c83cefc3c285",
+    "primary/generation_manifest.json": "0a5c89ced440808bd5d3e76ca14974fdc5aa2dbf17ec3c4396d55298cb28d911",
+    "primary/none.jsonl": "194521fe2db01ce2416f01158057b4c737bb952aa9d0a42954b0d729dc4e2ca9",
+    "primary/oracle.jsonl": "45ce86a812a35be0e1c42de108dd10a93d120640462323beaad6d062e22694c8",
+    "primary/protocol.json": "94b6d2c966eb6bdd8af6df88de7348f70121060575971d4c159d8df0f5182b0c",
+    "primary/range.jsonl": "9e67887d803eeda78c3131b699301ed99bb15da86928f20f40ae7c9a7c58731c",
+    "primary/reference-prepared.json": "a30857ca86bc69cf830466b111a32e6db048ce2cf6857e212d6c693c78e2a401",
+    "primary/reference-results.json": "4770464b1644b45b100d5562ee55253a4f35b4ce5126d585438bf3dbef51e737",
+    "primary/unconstrained.jsonl": "7c6ebe2f73aaf92b2336929b9ab029516a659b2f0ef6aaf7682ddb9f4cf7835f",
+    "primary/executor/milestone3/execution_specs.json": "2646c70449b6389ff50cd488fd72dc38192dc2f689fa19a5854bf9c424335bbc",
+    "primary/executor/milestone3/export_contract.cjs": "60dea3020d73e4cd070cfb4e66100b42c8ed3ac50564af75b6d182efa273bea7",
+    "primary/executor/milestone3/run_generated_code.cjs": "cd42b003413c341fc826e3ee9f25ab334947b478f0dd60f9ba5bf72cdfccc2e5",
+    "primary/executor/milestone3/tasks.json": "7f8d39c81ca88d22a429d5cc9540f152765b2c4ab04d1265fd592cf4e4b72ac2",
+    "primary/executor/milestone4/build_reference_trials.cjs": "036a2560c2e53feed952d81545bb060e29c1cf746687319d4dae82562af5b865",
+    "primary/locks/express-4_21_2/package-lock.json": "5064bcc7a074b4b7db74edafc30dcc18e0dbd0ee625a1797930624c78b7501e0",
+    "primary/locks/express-4_21_2/package.json": "2d0cc87ac466d381ab0db29b2063345683d10fa891094628101ef7be116d5592",
+    "primary/locks/express-5_1_0/package-lock.json": "80686ec5ef15feb7f22feaa4848b4c2c5fd085a55a04da1bc512b06ef81de978",
+    "primary/locks/express-5_1_0/package.json": "cd13c58e7f87c49891c248945474a5f54d9ba72a50f24a9398d156ca59ab5791",
+    "primary/locks/mongoose-6_13_8/package-lock.json": "32fd642c3d8a453f3cff785b768a3ec203eba4c479f29c3bfc779fb2594415b4",
+    "primary/locks/mongoose-6_13_8/package.json": "30bd17604d0dc42a72de61231497a5435c2a3fc8add3246ea964c1970e152b85",
+    "primary/locks/mongoose-7_8_7/package-lock.json": "2595d8df1eb1afe96bad7a6dc77a7cef111b9593f6e6eba17eee3f8a6bb4b2e2",
+    "primary/locks/mongoose-7_8_7/package.json": "a3c6ec038e82435063f3b9ec521d8f1ac7a27beaced5e0edd6e412886960ca1f",
+    "primary/installed/express-4_21_2/express.json": "37ac624cec9a1a3d98596794bac913345ebb0b39c5dbab949fc84e5d9d500470",
+    "primary/installed/express-5_1_0/express.json": "0ca5c69a8c6647bd6c8b7d9ee3451e0eefce551304f6bfeb57f8df3ab79823e1",
+    "primary/installed/mongoose-6_13_8/mongoose.json": "57193fb867c0cc0b1bcec9cb5aac9275578156648aa3005f3ed9710a696617bd",
+    "primary/installed/mongoose-7_8_7/mongoose.json": "bc5fe630b738665b95be0686b9b834646ff5dc613c7ebe9eb4323994e13e65f3",
+    "primary/reference12/golden.jsonl": "36042324535369ea9f273d6d5c606a6aeec6fc621615642ae8da0c30edc9aeb1",
+    "name_sensitivity/control-results.json": "968afdfc00517b30f35ca3de5780a48b74e6349ac91c065319faae335c926cae",
+    "name_sensitivity/controls.jsonl": "4ea0bd16a5ee14ecff8e52c98762d91fee19e0d38c9deeb0cb33e2d9e8278344",
+    "name_sensitivity/execution-results.json": "1db15211c3095d5e83f9e25b3e142e07abaeae16564fedb4aed64cf9e84b9bbb",
+    "name_sensitivity/protocol.json": "eea8a1441fdd589618356fb7ea0dac68d7f3ad18500b52090cb89d905a322e87",
+    "name_sensitivity/executor/milestone3/execution_specs.json": "1092be627a6c15bdabce3f4c50e40a1489beee6f738853e8e367bc9619f54797",
+    "name_sensitivity/executor/milestone3/export_contract.cjs": "60dea3020d73e4cd070cfb4e66100b42c8ed3ac50564af75b6d182efa273bea7",
+    "name_sensitivity/executor/milestone3/run_generated_code.cjs": "cd42b003413c341fc826e3ee9f25ab334947b478f0dd60f9ba5bf72cdfccc2e5",
+    "name_sensitivity/locks/express-4_21_2/package-lock.json": "5064bcc7a074b4b7db74edafc30dcc18e0dbd0ee625a1797930624c78b7501e0",
+    "name_sensitivity/locks/express-4_21_2/package.json": "2d0cc87ac466d381ab0db29b2063345683d10fa891094628101ef7be116d5592",
+    "name_sensitivity/locks/express-5_1_0/package-lock.json": "80686ec5ef15feb7f22feaa4848b4c2c5fd085a55a04da1bc512b06ef81de978",
+    "name_sensitivity/locks/express-5_1_0/package.json": "cd13c58e7f87c49891c248945474a5f54d9ba72a50f24a9398d156ca59ab5791",
+    "name_sensitivity/locks/mongoose-6_13_8/package-lock.json": "32fd642c3d8a453f3cff785b768a3ec203eba4c479f29c3bfc779fb2594415b4",
+    "name_sensitivity/locks/mongoose-6_13_8/package.json": "30bd17604d0dc42a72de61231497a5435c2a3fc8add3246ea964c1970e152b85",
+    "name_sensitivity/locks/mongoose-7_8_7/package-lock.json": "2595d8df1eb1afe96bad7a6dc77a7cef111b9593f6e6eba17eee3f8a6bb4b2e2",
+    "name_sensitivity/locks/mongoose-7_8_7/package.json": "a3c6ec038e82435063f3b9ec521d8f1ac7a27beaced5e0edd6e412886960ca1f",
+    "name_sensitivity/installed/express-4_21_2/express.json": "37ac624cec9a1a3d98596794bac913345ebb0b39c5dbab949fc84e5d9d500470",
+    "name_sensitivity/installed/express-5_1_0/express.json": "0ca5c69a8c6647bd6c8b7d9ee3451e0eefce551304f6bfeb57f8df3ab79823e1",
+    "name_sensitivity/installed/mongoose-6_13_8/mongoose.json": "57193fb867c0cc0b1bcec9cb5aac9275578156648aa3005f3ed9710a696617bd",
+    "name_sensitivity/installed/mongoose-7_8_7/mongoose.json": "bc5fe630b738665b95be0686b9b834646ff5dc613c7ebe9eb4323994e13e65f3",
+    "scripts/run_name_sensitivity.py": "74e5b0932497c87e0887fe7a87ef0abaed4974651b0a6349d53d93572d9e2c9f",
+    "scripts/run_name_sensitivity_longpaths.py": "d54f45985283929fdf81f4f0776c4f6344373f4efc05a0e91a3df09497d46467",
+    "scripts/run_name_sensitivity_short.py": "49e153d013963d049db78a9bf11d0d1895004fc69ffcb0f2f37b0c4a1e7138d7",
+    "scripts/archive_generation_dec06.py": "75cdaa3da8eb1abd0b253914f2d1cb1ce82ec1526376f97a0b31a07e715fd704"
+  },
+  "archive_sha256": "cd4b58c0a0a09a36656fee37f499ff4a1bf232d2ea3cfa232f250d5f4eb987dc"
+}
