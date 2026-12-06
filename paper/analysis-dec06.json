@@ -1,0 +1,194 @@
+{
+  "primary": {
+    "conditions": {
+      "none": {
+        "passes": 7,
+        "n": 12,
+        "packages": {
+          "express": {
+            "passes": 5,
+            "n": 6
+          },
+          "mongoose": {
+            "passes": 2,
+            "n": 6
+          }
+        }
+      },
+      "unconstrained": {
+        "passes": 10,
+        "n": 12,
+        "packages": {
+          "express": {
+            "passes": 6,
+            "n": 6
+          },
+          "mongoose": {
+            "passes": 4,
+            "n": 6
+          }
+        }
+      },
+      "exact": {
+        "passes": 11,
+        "n": 12,
+        "packages": {
+          "express": {
+            "passes": 6,
+            "n": 6
+          },
+          "mongoose": {
+            "passes": 5,
+            "n": 6
+          }
+        }
+      },
+      "range": {
+        "passes": 10,
+        "n": 12,
+        "packages": {
+          "express": {
+            "passes": 6,
+            "n": 6
+          },
+          "mongoose": {
+            "passes": 4,
+            "n": 6
+          }
+        }
+      },
+      "oracle": {
+        "passes": 10,
+        "n": 12,
+        "packages": {
+          "express": {
+            "passes": 6,
+            "n": 6
+          },
+          "mongoose": {
+            "passes": 4,
+            "n": 6
+          }
+        }
+      }
+    },
+    "paired_range_vs": {
+      "none": {
+        "range_wins": 3,
+        "range_losses": 0,
+        "ties": 9
+      },
+      "unconstrained": {
+        "range_wins": 1,
+        "range_losses": 1,
+        "ties": 10
+      },
+      "exact": {
+        "range_wins": 0,
+        "range_losses": 1,
+        "ties": 11
+      },
+      "oracle": {
+        "range_wins": 1,
+        "range_losses": 1,
+        "ties": 10
+      }
+    }
+  },
+  "name_sensitivity": {
+    "conditions": {
+      "none": {
+        "passes": 8,
+        "n": 12,
+        "packages": {
+          "express": {
+            "passes": 5,
+            "n": 6
+          },
+          "mongoose": {
+            "passes": 3,
+            "n": 6
+          }
+        }
+      },
+      "unconstrained": {
+        "passes": 11,
+        "n": 12,
+        "packages": {
+          "express": {
+            "passes": 6,
+            "n": 6
+          },
+          "mongoose": {
+            "passes": 5,
+            "n": 6
+          }
+        }
+      },
+      "exact": {
+        "passes": 12,
+        "n": 12,
+        "packages": {
+          "express": {
+            "passes": 6,
+            "n": 6
+          },
+          "mongoose": {
+            "passes": 6,
+            "n": 6
+          }
+        }
+      },
+      "range": {
+        "passes": 12,
+        "n": 12,
+        "packages": {
+          "express": {
+            "passes": 6,
+            "n": 6
+          },
+          "mongoose": {
+            "passes": 6,
+            "n": 6
+          }
+        }
+      },
+      "oracle": {
+        "passes": 11,
+        "n": 12,
+        "packages": {
+          "express": {
+            "passes": 6,
+            "n": 6
+          },
+          "mongoose": {
+            "passes": 5,
+            "n": 6
+          }
+        }
+      }
+    },
+    "paired_range_vs": {
+      "none": {
+        "range_wins": 4,
+        "range_losses": 0,
+        "ties": 8
+      },
+      "unconstrained": {
+        "range_wins": 1,
+        "range_losses": 0,
+        "ties": 11
+      },
+      "exact": {
+        "range_wins": 0,
+        "range_losses": 0,
+        "ties": 12
+      },
+      "oracle": {
+        "range_wins": 1,
+        "range_losses": 0,
+        "ties": 11
+      }
+    }
+  }
+}
