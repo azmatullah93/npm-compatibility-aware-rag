@@ -1,0 +1,8 @@
+Researcher-reported development split audit
+Seed, oracle and stage-one output: 1845 rows each.
+Row-aligned on question_id, nl, cmd and cmd_name.
+No question-ID set differences.
+Duplicate 7895: zero-based rows 1197,1499; identical task fields.
+Duplicate 9931: zero-based rows 1470,1473; identical task fields.
+All rows retained in primary evaluation; no deduplication.
+Published Hit@20 discrepancy remains unexplained.
