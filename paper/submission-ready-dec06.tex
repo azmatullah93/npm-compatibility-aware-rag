@@ -1,0 +1,442 @@
+
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{balance}
+\title{Compatibility-Aware Documentation Retrieval for npm: Accuracy, Metadata Robustness, and Execution Controls}
+\author{\IEEEauthorblockN{Azmat Ullah}
+\IEEEauthorblockA{Department of Computer Science, FAST-NUCES, Islamabad, Pakistan\\
+Registration No.: 26i-7841\\
+\texttt{\detokenize{i267841@isb.nu.edu.pk}}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Documentation retrieval for evolving libraries must distinguish semantic relevance from applicability to an installed release. We compare unfiltered, exact-release and API-range retrieval using BM25 and latent semantic analysis on 39 authored documentation snippets and 42 version-conditioned npm tasks. Clean Top-1 increases from 42.86\% to 66.67\% for BM25 and from 35.71\% to 57.14\% for LSA under either gate. An exploratory metadata-stress study with 20 paired seeds shows both gates falling below unfiltered baselines when 53.85\% of documents have missing or flipped eligibility decisions. A separately frozen transfer check on three new date-fns API families improves Top-1 from 9/18 to 15/18 for BM25 and from 10/18 to 14/18 for LSA; exact and range tie, and repeated queries and releases are correlated. A completed Gemini 3.5 Flash-Lite experiment evaluates 60 generated candidates across five conditions and 12 tasks. Frozen-test pass counts are 7, 10, 11, 10 and 10 for no retrieval, unfiltered, exact, range and oracle evidence. Model-name sensitivity changes these to 8, 11, 12, 12 and 11. Database-backed evaluation of six Mongoose tasks yields 5, 4, 5, 5 and 5 passes, showing no gain over no retrieval. Official DocPrompting retrieval execution closely matches three published cutoffs, with an unresolved fourth-cutoff discrepancy. Small authored samples and limited behavioral coverage constrain generalization. The evidence supports metadata and test-contract sensitivity, not range superiority or robust downstream gains. Code repository: \url{https://github.com/azmatullah93/npm-compatibility-aware-rag}
+\end{abstract}
+\begin{IEEEkeywords}
+API evolution, npm dependency versions, code retrieval, API compatibility, retrieval-augmented code generation
+\end{IEEEkeywords}
+
+\section{Introduction}
+Documentation-augmented code assistants retrieve API instructions in addition to relying on language-model parameters. This is useful when packages evolve after training data were collected. DocPrompting \cite{docprompting} showed that API documentation can be retrieved to condition generation. CodeRAG-Bench \cite{coderag} subsequently evaluated both retrieval and downstream generation, showing that finding useful context remains difficult.
+
+A narrower failure occurs when evidence is about the right API but its syntax or behavior applies to a different installed release. For example, Express 5 requires a named wildcard in route declarations, unlike a commonly used Express 4 pattern \cite{express}; Mongoose 7 removes several methods and callback patterns \cite{mongoose}. A semantic retriever can consider two such documents similarly relevant even though only one is executable under a target version. Existing version-specific benchmarks, including LibEvolutionEval and GitChameleon 2.0 \cite{libevolution,gitchameleon}, demonstrate the importance of version-aware evaluation, principally on Python libraries. The npm breaking-change literature likewise documents substantial compatibility problems \cite{npmchanges}.
+
+This paper addresses three retrieval-stage questions: \emph{(RQ1)} how do exact-release and API-range gates compare with unfiltered retrieval; \emph{(RQ2)} how sensitive are those gates to missing or flipped eligibility decisions; and \emph{(RQ3)} what is their clean in-memory query cost? The contribution is a controlled comparison and reproducible stress protocol, with frozen baseline checks and explicit evidence boundaries. A separate development slice adds authentic documentation provenance and executable positive and negative controls. A separate completed 60-candidate experiment asks (RQ4) how these evidence conditions affect frozen-test success and how sensitive that result is to the model-name contract.
+
+The technical motivation is to compare simple document-release matching with API-level applicability. A document produced under an older release may remain valid for a newer target; conversely, matching the same major version does not independently prove functional correctness. This work does not claim to have learned compatibility automatically. The applicability ranges used here are author-provided, and this limitation is examined directly.
+
+\section{Related Work}
+\subsection{Documentation Retrieval and Code Generation}
+DocPrompting \cite{docprompting} retrieves relevant documentation and supplies it to a code generator. For the Bash tldr benchmark, its sparse method uses a two-stage Elasticsearch BM25 index; it also evaluates dense retrieval and trained generation on Python CoNaLa. We adopt only the general sparse-scoring retrieval mechanism, not its released generator. CodeRAG-Bench \cite{coderag} gives a broader retrieval and code-generation evaluation and motivates evaluating retrieval independently of generation.
+
+\subsection{Versioned APIs and Conflicting Evidence}
+LibEvolutionEval \cite{libevolution} studies version-specific Python API completion and versioned retrieval. GitChameleon 2.0 \cite{gitchameleon} provides 328 version-conditioned executable Python problems across 26 libraries. Both establish that version-specific code generation is not itself a new problem. An empirical study of npm breaking changes \cite{npmchanges} motivates examining JavaScript libraries. Hong and colleagues \cite{gullible} show that relevant but contradictory retrieved evidence can mislead a RAG model, though their setting does not directly validate npm code execution.
+
+\begin{table}[t]
+\centering
+\caption{Technical relationship to selected prior studies}
+\label{tab:related}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{p{0.23\columnwidth}p{0.32\columnwidth}p{0.33\columnwidth}}
+\toprule
+Study & Main contribution & Gap relevant to this study\\
+\midrule
+DocPrompting \cite{docprompting} & Doc-conditioned generation & Does not isolate mixed npm release evidence\\
+CodeRAG-Bench \cite{coderag} & Retrieval versus generation evaluation & Relevance is not version validity\\
+LibEvolutionEval \cite{libevolution} & Versioned Python completion & No controlled npm conflict retrieval\\
+GitChameleon 2.0 \cite{gitchameleon} & Executable version-conditioned tasks & Different ecosystem and retrieval setup\\
+Why So Gullible? \cite{gullible} & Counterfactual retrieved evidence & Not executable npm API compatibility\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This review identifies an experimental question rather than a blanket absence of version-aware tools: how should retrieval rank semantically related documents when compatibility is API-specific and target-version constraints vary? Comparing against naive exact metadata matching is essential to evaluate any incremental value.
+
+\section{Materials and Methods}
+\subsection{Controlled Dataset and Data Preparation}
+The earlier corpus consisted of 18 documented migrations drawn from official guides for Express 4/5, Mongoose 6/7, and React Router 5/6 \cite{express,mongoose,router}. Two author-written paraphrases represented the old and new API usage, yielding 36 version-conditioned tasks. The extension adds three author-written candidate stable-API descriptions (basic Express GET routing, Mongoose \texttt{findById}, and React Router \texttt{useParams}), each queried under both versions. Therefore the complete pilot contains 39 documentation entries and 42 tasks (Table \ref{tab:data}). The retrieval gold labels and intervals remain author-assigned; subsequent targeted package checks do not constitute independent adjudication of the entire corpus.
+
+\begin{table}[t]
+\centering
+\caption{Extended controlled dataset; not an external benchmark}
+\label{tab:data}
+\begin{tabular}{lrrr}
+\toprule
+Package & Migration pairs & Documents & Tasks\\
+\midrule
+Express 4/5 & 6 & 13 & 14\\
+Mongoose 6/7 & 6 & 13 & 14\\
+React Router 5/6 & 6 & 13 & 14\\
+\midrule
+Total & 18 & 39 & 42\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each document has a package identifier, API identifier, originating version, description, source URL, and applicability range. Each task supplies a query, target version, dependency manifest and lockfile, and a manually designated correct document. The program resolves exact versions using \texttt{package-lock.json}, rejecting unresolved ranges in \texttt{package.json}. No supervised model is trained, so this pilot has no training split; the entire small corpus is used for controlled evaluation. This design is transparent but risks annotation and construction bias. A final study requires independently checked labels and held-out authentic documentation.
+
+\paragraph{Representative authored example.} Task \texttt{express-wildcard-task-old} requests a catch-all route, targets Express 4.21.2, and designates \texttt{express-wildcard-old} as its gold document. That snippet describes \texttt{app.get('/*', handler)}, carries an originating release tag of 4.21.2 and an author-assigned interval $[4.0.0,5.0.0)$. Its source field links to the vendor migration guide, but its text is an author paraphrase. This illustrates the schema and label provenance, not independently adjudicated correctness for every input.
+
+\subsection{Problem and Algorithm}
+For programming request $q$, npm package $p$, resolved target version $v$, and documentation set $D_p$, the objective is to retrieve the intended API evidence that is valid under $v$. The BM25 baseline scores documents using:
+\begin{equation}
+ s(q,d)=\sum_{t\in q}\operatorname{IDF}(t)
+ \frac{f(t,d)(k_1+1)}{f(t,d)+k_1(1-b+b|d|/\overline{\ell})},
+\end{equation}
+where $f(t,d)$ is term frequency, $|d|$ is document length, $\overline{\ell}$ is average length, and we use $k_1=1.5$, $b=0.75$. LSA embeds TF-IDF representations into a 16-dimensional truncated-SVD latent space and ranks by vector similarity. LSA is a corpus-fitted dense-vector method, \emph{not} a pretrained neural embedding model.
+
+The exact-version baseline admits a document only if its release tag equals the project version:
+\begin{equation}
+ C_{\mathrm{exact}}(d,v) = \mathbf{1}[v=v_d].
+\end{equation}
+Our extended component uses explicit lower and upper version bounds assigned per API-document description. With the numeric semantic-version tuple $\nu(v)$ and half-open interval $I(d)=[\ell_d,u_d)$,
+\begin{equation}
+ C_{\mathrm{range}}(d,v) =
+ \mathbf{1}[\nu(\ell_d)\le\nu(v)<\nu(u_d)].
+\end{equation}
+This supports valid cross-release usage of documentation from an older release. It is limited to numeric version triplets and manually documented applicability intervals; prerelease precedence and more complex npm semver ranges are outside this prototype. Both compatibility conditions act as hard constraints:
+\begin{equation}
+ R(q,p,v,C) = \operatorname{TopK}_{d\in D_p:\,C(d,v)=1}s(q,d).
+\end{equation}
+If no eligible document exists, the method abstains instead of silently returning incompatible evidence. The unconstrained baseline uses $C(d,v)=1$ for every document in $D_p$. The package-level candidate restriction and query are identical across comparisons.
+
+
+\subsection{Retrieval Procedure and Controlled Variables}
+Algorithm 1 summarizes the deployed retrieval-stage logic. In both the baseline and gated methods, the package is known from the task specification, the target version is resolved independently of retrieval, and the query and $k=3$ remain unchanged. This matters because otherwise a method might benefit from knowing the library while a comparator has to infer it.
+\begin{figure}[t]
+\small
+\begin{tabular}{p{0.95\columnwidth}}
+\toprule
+\textbf{Algorithm 1: Compatibility-constrained API evidence ranking}\\
+1. Read $q,p$ and resolve the exact version $v$ from the lockfile.\\
+2. Score all documents of package $p$ with BM25 or LSA.\\
+3. For every ranked document $d$, apply the selected condition: none, $v=v_d$, or $v\in I(d)$.\\
+4. Retain the first $k$ eligible documents in relevance order.\\
+5. Return an empty list if no candidate is eligible; never substitute an incompatible document.\\
+\bottomrule
+\end{tabular}
+\caption{Implemented retrieval-stage procedure, not an end-to-end LLM result.}
+\label{fig:algo}
+\end{figure}
+
+The main controlled variable is the compatibility rule; other retrieval settings remain fixed within each model family. Outcomes are exact-document Top-1, valid-document Top-1, Recall@3, MRR@3, and abstention. The library and API family are retained in per-task results to allow failure analysis. We do not optimize parameters against the measured test cases and report only descriptive pilot findings.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm,
+b/.style={draw,rounded corners,align=center,text width=.88\columnwidth,font=\small,inner sep=5pt},
+a/.style={-{Latex[length=1.7mm]},thick}]
+\node[b,fill=blue!8] (q) {\textbf{Input}\quad query $q$, package $p$\\Resolve exact target $v$ from the lockfile};
+\node[b,below=of q] (s) {\textbf{Rank}\quad score the same package candidates\\BM25 or LSA; descending relevance};
+\node[b,below=of s,fill=gray!7] (g) {\textbf{Choose one eligibility rule}\\Unfiltered: admit every candidate\\Exact: document release $v_d=v$\\Range: annotated lower $\leq v <$ upper};
+\node[b,below=of g] (o) {\textbf{Return}\quad first three eligible documents\\Preserve ranking; no eligible document $\Rightarrow$ abstain};
+\node[b,below=of o,fill=green!7] (e) {\textbf{Evaluate separately}\\Retrieval relevance $\neq$ executable correctness\\Compatibility annotations are not inferred};
+\draw[a] (q)--(s);\draw[a] (s)--(g);\draw[a] (g)--(o);\draw[a] (o)--(e);
+\end{tikzpicture}
+\caption{Compatibility-gated retrieval in the original corpus. Every condition uses the same query and package candidates. Range annotations specify applicability; the system does not discover them automatically. Transfer uses explicitly documented bounds at its three tested releases.}
+\label{fig:gate-flow}
+\end{figure}
+
+\subsection{System Implementation and Evidence Separation}
+The implemented evaluation resolves pinned target versions, scores package-specific candidates, applies a compatibility condition, and evaluates ordered top-three results against frozen gold IDs. Figure~\ref{fig:gate-flow} shows the retrieval decisions; Figure~\ref{fig:complete-workflow} separates the completed experiments and their claims.
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+box/.style={draw=black!65,rounded corners=2pt,align=center,text width=4.85cm,minimum height=1.18cm,font=\small,inner sep=5pt},
+head/.style={box,fill=blue!9,font=\small\bfseries},
+result/.style={box,fill=green!7},
+arr/.style={-{Latex[length=2mm]},thick}]
+\node[head] (r0) at (0,0) {A. Retrieval and metadata stress\\42 tasks; 21 API families};
+\node[head] (g0) at (5.65,0) {B. Generated-code evaluation\\12 tasks; 6 API families};
+\node[head] (t0) at (11.3,0) {C. New-family transfer\\18 rows; 3 API families};
+\node[box] (r1) at (0,-1.75) {39 authored snippets\\BM25 or LSA ranking\\Known package + pinned target};
+\node[box] (g1) at (5.65,-1.75) {None / unfiltered / exact / range / oracle\\One Gemini model; 60 saved candidates};
+\node[box] (t1) at (11.3,-1.75) {9 authentic date-fns JSDoc entries\\3 pinned releases; 2 queries per family\\Freeze before observing scores};
+\node[box] (r2) at (0,-3.55) {Unfiltered / exact / range gates\\Stress: missing or flipped eligibility\\Keep text, rankings and gold fixed};
+\node[box] (g2) at (5.65,-3.55) {12 trusted references pass first\\Frozen primary Docker tests\\Then reuse unchanged candidates};
+\node[box] (t2) at (11.3,-3.55) {72 repeated control expectations\\Fixed retrieval code and settings\\Refit document index; no query tuning};
+\node[result] (r3) at (0,-5.4) {Clean Top-1: exact = range\\Heavy corruption reverses gains\\40,320 rows are repeated observations};
+\node[result] (g3) at (5.65,-5.4) {Report primary and post-hoc separately\\Name-only: 12 tasks; database: 6\\Database: no gain over no retrieval};
+\node[result] (t3) at (11.3,-5.4) {Both gates improve Top-1; they tie\\Exact has higher Hit@3\\Correlated rows; limited transfer scope};
+\foreach \a/\b in {r0/r1,r1/r2,r2/r3,g0/g1,g1/g2,g2/g3,t0/t1,t1/t2,t2/t3}
+  \draw[arr] (\a)--(\b);
+\node[draw=black!65,rounded corners,fill=gray!8,text width=16.1cm,align=center,font=\small,inner sep=6pt] at (5.65,-7.15)
+{\textbf{Separate external baseline:} official DocPrompting two-stage retrieval on tldr dev/test.\\Published-cutoff comparison; unresolved @20 difference. No original generator-score reproduction.};
+\end{tikzpicture}
+\caption{Evidence map of the completed study. Columns are separate experiments, not sequential stages or a pooled benchmark. The stress and transfer branches make no model calls. Post-hoc execution checks reuse the same generated code. Historical pilot observations are excluded from these totals.}
+\label{fig:complete-workflow}
+\end{figure*}
+For stress evaluation, an eligibility perturbation is inserted immediately before the gate. Original text, scores, gold IDs and author ranges remain unchanged. Thus the experiment isolates sensitivity of the gate rather than measuring generation or changing semantic relevance.
+
+The authored retrieval corpus, new completed generation experiment, historical partial pilot, and release-pinned development controls are kept separate. The authentic development documents are not substituted into the 39-document retrieval study. A separate new-family transfer check is reported below; it does not turn the original corpus into a held-out benchmark. The remaining sections describe the controlled experiments, compare outcomes, and discuss limits to generalization.
+
+\subsection{Frozen Metadata-Stress Protocol}
+The specification was frozen before this run, after clean results were known; the study is exploratory, not a preregistered confirmatory experiment. Before scoring stress conditions, the runner reconstructs all 252 clean task/method lists and requires agreement with archived ordered top-three IDs, Top-1, Recall@3, MRR@3 and abstention. All matched in the reported run.
+
+Within each package's 13 documents, sorted IDs are deterministically shuffled for seeds 0--19. Round-half-up selection at nominal rates 0, 10, 25 and 50\% yields 0, 3, 9 and 21 affected documents overall: realized rates 0, 7.69, 23.08 and 53.85\%. Selection is nested across rates and shared across models, gates and scenarios. Missing information makes selected documents ineligible (fail closed); flipped information complements each selected document's eligibility at every tested target release. This is a decision-level simulation, not an empirical distribution of malformed semantic-version metadata. Equal document exposure need not remove equal amounts of useful evidence under the two gates.
+
+Unfiltered rankings remain unchanged. The design produces $2\times4\times20\times6\times42=40{,}320$ scored rows, but only 42 tasks from 21 API families. We first aggregate across tasks within each seed, then report seed means and paired range-minus-exact differences. Seed percentiles describe perturbation variation, not population confidence intervals. No significance tests are used for this extension.
+
+\subsection{Timing Protocol}
+Clean retrieval uses three warm-up passes and ten measured passes over 42 queries and six methods, with reproducibly randomized order (2,520 measurements). Timing includes query scoring, sorting and filtering with precomputed eligibility. It excludes index fitting, candidate-pool construction, metadata parsing, I/O and generation. Cached stress evaluation is not timed as retrieval. Index fitting is recorded separately as one descriptive observation per model.
+
+\section{Experimental Results and Discussion}
+Table~\ref{tab:evidence-ledger} summarizes the completed evidence and its interpretation.
+
+\begin{table*}[t]
+\centering\small
+\caption{Completed evidence and interpretation. Counts across rows must not be added as independent tasks. E/R denotes exact/range; generation condition order is none, unfiltered, exact, range, oracle.}
+\label{tab:evidence-ledger}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{p{.15\textwidth}p{.23\textwidth}p{.25\textwidth}p{.29\textwidth}}
+\toprule Study & Evaluation unit and controls & Main observed result & What the evidence supports / does not support\\\midrule
+Clean retrieval & 42 authored tasks; 39 snippets; BM25/LSA $\times$ 3 gates & BM25 42.86\% $\to$ 66.67\%; LSA 35.71\% $\to$ 57.14\% Top-1 & Filtering helps this corpus; E/R tie. Labels and snippets are author-designed.\\[3pt]
+Metadata stress & 20 paired seeds; 2 scenarios; 4 rates; 40,320 repeated rows & At 53.85\% document exposure, both gates fall below unfiltered & Benefits depend on metadata quality; seeds are not new tasks or independent populations.\\[3pt]
+Generation & 60 saved candidates on 12 matched tasks; 12 reference fixtures pass & Primary: 7, 10, 11, 10, 10 passes; name-only: 8, 11, 12, 12, 11 & Test-contract sensitivity; one model/run. Post-hoc results do not replace primary outcomes.\\[3pt]
+Database validation & Same 30 Mongoose candidates; 6 tasks; 23 control expectations match & 5, 4, 5, 5, 5 passes; first failed reference attempt also retained & No Mongoose gain over no retrieval; catches failures missed by spies. Finite fixtures only.\\[3pt]
+API-family transfer & 3 new families; 18 correlated rows; 9 pinned JSDoc entries; 72 control expectations & BM25: 9 $\to$ 15/18; LSA: 10 $\to$ 14/18. E/R tie on Top-1 & Bounded transfer; exact has higher Hit@3. Not independent unseen-library generalization.\\[3pt]
+External reproduction & Official tldr retrieval: 1,845 dev and 928 test queries & Dev Hit@20: 66.12\%, published 62.01\%; close at 1, 5, 10 & Retrieval component executed; unresolved discrepancy. Original generation not reproduced.\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Environment and Reproducibility}
+The December 6 robustness run records Python 3.14.7, NumPy 2.5.3, scikit-learn 1.9.1 and SciPy 1.18.1 on Windows 10 (64-bit), CPU only. Eight synthetic robustness unit tests passed in the researcher's terminal. The successful manifest records 40,320 scored rows and 2,520 timings, zero model API calls, input/code hashes and output hashes. All seven output-file hashes were checked against that manifest during manuscript preparation. Original input bytes were unchanged by the run. These checks establish artifact consistency, not independent validation of the author labels.
+
+The implementation and frozen specification are under \texttt{milestone5/robustness/}; the reported run is \texttt{results-dec06}. The implementation commit is \texttt{e26b6ac}. Reproduction uses \texttt{python milestone5/robustness/run.py --output NEW\_DIRECTORY} after the accompanying unit tests, using existing dependencies. The runner refuses an existing output directory and does not overwrite pilot inputs.
+
+\subsection{Retrieval Evaluation}
+With $N$ tasks, we report correct-document Top-1 accuracy $N^{-1}\sum_i\mathbf{1}[r_{i1}=g_i]$, where $g_i$ is the hand-designated gold document; author-label compatibility at rank one, $N^{-1}\sum_i C_{\mathrm{range}}(r_{i1},v_i)$; and Recall@3 / mean reciprocal rank computed against $g_i$. These distinguish target-version validity from finding the exact requested API. Table \ref{tab:results} reports observed scores.
+
+Let $r_i$ be the returned list and $j_i$ the rank of the single designated gold document (infinity if absent). Then
+\begin{align}
+\mathrm{Recall@3}&=N^{-1}\sum_i\mathbf{1}[j_i\leq3],\\
+\mathrm{MRR@3}&=N^{-1}\sum_{i:j_i\leq3}1/j_i,\\
+\mathrm{Abstention}&=N^{-1}\sum_i\mathbf{1}[|r_i|=0].
+\end{align}
+Empty lists contribute zero to Top-1, Recall@3, MRR@3 and Valid@1. With one gold document per task, Recall@3 is a query-level hit rate. These ranking diagnostics isolate evidence selection, consistent with separating retrieval from generation evaluation in CodeRAG-Bench \cite{coderag}. Frozen-test success separately measures the stated executable assertions.
+
+\begin{table}[t]
+\centering
+\caption{Measured retrieval scores on 42 paired pilot tasks}
+\label{tab:results}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Method & Top-1 & Valid@1 & R@3 & MRR@3\\
+\midrule
+BM25 & 42.9\% & 61.9\% & 81.0\% & .611\\
+BM25 + exact & 66.7\% & 100\% & 90.5\% & .774\\
+BM25 + range & 66.7\% & 100\% & 92.9\% & .790\\
+LSA & 35.7\% & 52.4\% & 73.8\% & .536\\
+LSA + exact & 57.1\% & 100\% & 90.5\% & .722\\
+LSA + range & 57.1\% & 100\% & 88.1\% & .710\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../milestone3/retrieval_six_methods.png}
+\caption{Observed correct-document Top-1 retrieval. The data are author-constructed and do not measure LLM generation.}
+\end{figure}
+
+Filtering increases the BM25 Top-1 count from 18/42 to 28/42 and the LSA count from 15/42 to 24/42. More importantly for the technical comparison, \emph{range-aware and exact-version filters tie on overall Top-1 accuracy}. On the six stable cross-version tasks, BM25 exact achieves 2/6 and BM25 range achieves 4/6; on the 36 migration tasks the corresponding counts are 26/36 and 24/36. Similarly, LSA improves on stable tasks from 1/6 to 3/6 but loses two hits on the migration subset. Therefore the range rule is capable of retaining cross-release evidence but is \emph{not} demonstrated to outperform simpler exact filtering overall.
+
+
+
+
+\subsection{Metadata Robustness}
+Table~\ref{tab:stress} reports mean Top-1 over the paired seeds. Unfiltered BM25 and LSA remain at 42.86\% and 35.71\%, respectively. Both gates retain higher mean accuracy than unfiltered retrieval at 7.69\% and 23.08\% exposure, but fall below it at 53.85\% under both scenarios. Flipped decisions are more damaging than missing decisions at the tested nonzero levels. The observed advantage of clean gating is therefore conditional on metadata quality.
+
+\begin{table}[t]
+\centering\small
+\caption{Top-1 (\%) under synthetic metadata stress. E/R denotes exact/range; exposure is realized, not nominal.}
+\label{tab:stress}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrr}
+\toprule
+Scenario & Exposure & BM25 E/R & LSA E/R\\\midrule
+Clean & 0\% & 66.67 / 66.67 & 57.14 / 57.14\\
+Flipped & 7.69\% & 60.00 / 60.83 & 50.95 / 52.26\\
+Flipped & 23.08\% & 48.10 / 49.29 & 41.07 / 42.50\\
+Flipped & 53.85\% & 28.10 / 28.69 & 24.29 / 24.64\\
+Missing & 7.69\% & 62.38 / 62.98 & 54.17 / 54.76\\
+Missing & 23.08\% & 53.93 / 55.00 & 47.98 / 48.33\\
+Missing & 53.85\% & 36.31 / 38.10 & 34.40 / 34.88\\\bottomrule
+\end{tabular}
+\end{table}
+
+Range filtering's mean Top-1 advantage under nonzero stress spans 0.36--1.79 percentage points across the twelve model/scenario/rate comparisons. This is not consistent seed-level dominance: at highest flipped exposure, BM25 range wins/ties/loses against exact on 10/5/5 seeds, and LSA on 8/6/6. Under highest missing exposure, those counts are 13/7/0 and 6/12/2. These descriptive comparisons do not demonstrate statistical significance or generalization beyond the fixed corpus.
+
+\subsection{Efficiency}
+Table~\ref{tab:latency} reports the measured clean query times, with 420 observations per condition. Index construction took 0.631 ms for BM25 and 57.828 ms for LSA in single observations. These values describe a tiny in-memory workload, not production throughput, end-to-end request latency or large-corpus scalability. Hardware model and background load were not captured in the manifest, limiting cross-machine interpretation. Small timing differences between gates should not be interpreted as established speed advantages.
+\begin{table}[t]
+\centering
+\caption{Clean retrieval latency in milliseconds.}
+\label{tab:latency}
+\begin{tabular}{lrr}
+\toprule Method & Median & p95\\\midrule
+BM25 unfiltered & 0.07265 & 0.11930\\
+BM25 exact & 0.07455 & 0.12072\\
+BM25 range & 0.07725 & 0.12823\\
+LSA unfiltered & 0.86750 & 1.29946\\
+LSA exact & 0.88665 & 1.33968\\
+LSA range & 0.88460 & 1.50966\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Completed Five-Condition Generation Experiment}
+A new run used the explicit requested model ID \texttt{gemini-3.5-flash-lite}, also returned in all 60 provider responses. Each of 12 curated tasks received one completion under no retrieval, unfiltered BM25, exact-version BM25, API-range BM25, and an author-selected oracle document. Tasks span six API families at two releases each: Express 4.21.2/5.1.0 and Mongoose 6.13.8/7.8.7. Conditions ran in that fixed order, requesting temperature zero, with at least five seconds between request starts and no automatic retries. Temperature zero does not guarantee deterministic sampling. Prompts and source hashes were frozen before requests; all responses report finish reason \texttt{stop}. This new run is not pooled with the historical pilot.
+
+Evaluation used copied test specifications and installed exact releases in a separate workspace. Twelve trusted reference implementations passed before candidate evaluation. Candidates executed in Node.js 22.16.0 Docker containers with networking disabled, read-only mounts and resource limits. The fixed export contract accepts a directly exported function or a named \texttt{setup} function. No candidate was edited or regenerated after evaluation. The 60 evaluations completed with 48 passes and 12 failures; no infrastructure status was reported. These are 12 paired tasks, not 60 independent tasks.
+
+Define frozen-test success as $N^{-1}\sum_{i=1}^{N}\mathbf{1}[T(y_i)=\mathrm{PASS}]$, for the first candidate $y_i$ and fixed test suite $T$. Table~\ref{tab:generation} reports counts. Exact filtering leads the primary comparison descriptively; range filtering does not outperform it. The oracle supplies an authored gold document and is not a guaranteed upper bound on test success.
+
+\begin{table}[t]
+\centering
+\caption{Generated-code passes out of 12 paired tasks. Sensitivity is post-hoc and does not replace primary scores.}
+\label{tab:generation}
+\begin{tabular}{lrr}
+\toprule Evidence & Frozen primary & Name sensitivity\\\midrule
+None & 7/12 & 8/12\\
+Unfiltered BM25 & 10/12 & 11/12\\
+Exact version & 11/12 & 12/12\\
+API range & 10/12 & 12/12\\
+Oracle document & 10/12 & 11/12\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Paired and package-level analysis.} On the primary tests, range versus no retrieval has three wins, zero losses and nine ties; versus unfiltered retrieval, one win, one loss and ten ties; versus exact filtering, zero wins, one loss and eleven ties. Equal aggregate scores can therefore hide different failed tasks. Under naming sensitivity, range versus exact has twelve ties; versus unfiltered retrieval it has one win and eleven ties. These comparisons are descriptive and were computed after observing outcomes.
+
+Express accounts for 5/6 passes without retrieval and 6/6 under each evidence condition in both evaluations. Primary Mongoose counts are 2/6, 4/6, 5/6, 4/6 and 4/6 in condition order; sensitivity counts are 3/6, 5/6, 6/6, 6/6 and 5/6. Thus all changes from relaxing names occur in Mongoose, while Express is already at ceiling under every evidence condition. This is a breakdown of the same development sample, not a held-out generalization experiment. Two target releases per family remain correlated; no task-independence significance claim is made.
+
+\subsection{Failure Review and Test-Contract Sensitivity}
+Inspection of the 12 primary failures found seven model-registration-name mismatches, three deletion-filter assertion failures, one unmocked database-operation timeout and one rejected Express 5 wildcard route. The naming failures arise where the prompt asks for a ``unique'' model called \texttt{ExampleRecord}, but the test looks up that literal name. Candidates sometimes append a uniqueness suffix. These observations cannot all be interpreted as version-incompatible API calls.
+
+We therefore conducted a separately labeled post-hoc sensitivity check on unchanged candidates. Only Mongoose model selection changed: the test selects the sole registered model and requires a String \texttt{name} field. Operation assertions and export handling remain unchanged. Before candidate rescoring, 12 original references and six renamed references passed; 24 negative controls covering missing models, multiple models, wrong schemas and absent operations were rejected. All 42 expected outcomes matched. These controls validate selected checks, not test-suite completeness.
+
+Sensitivity rescoring yields 54/60 passes, including six additional passes. Exact and range each achieve 12/12. Seven naming failures did not produce seven restored passes because another requirement can fail after the naming check is relaxed. The original Mongoose spies do not intercept \texttt{findOneAndUpdate}; those failures do not establish that this API is unsupported. The primary and naming-only tests use database-facing spies. A separate database-backed check below evaluates persisted effects. These limitations and the post-hoc nature of the analysis preclude treating sensitivity scores as corrected population estimates. We report no significance or general superiority claim from this single small run.
+
+\subsection{Database-Backed Behavioral Validation}
+To investigate the spy limitation, we subsequently evaluated the same 30 Mongoose candidates against a dedicated MongoDB 8.0 container using the installed Mongoose 6.13.8/7.8.7 packages. The harness, not the candidate, establishes the connection. Candidate code is unchanged. An internal Docker network allows database access without external connectivity or host-published ports. Each candidate receives its own database. This is a post-hoc change of evaluation environment and contract, not a new held-out sample or a replacement primary metric.
+
+Model selection remains name-neutral: exactly one registered model with a String \texttt{name} field is required. Three fixture sets contain respectively two matching and one nonmatching record, no matching record, and two matching plus two nonmatching records. Deletion must remove all and only matches; update must change exactly one matching record and preserve document identities; lookup must return the specified document, return null for an absent ID and leave stored records unchanged. These are finite behavioral checks, not comprehensive application validation.
+
+The first attempt stopped at control 13 before any candidate evaluation. The historical Mongoose 6 reference called \texttt{Model.update} and changed two records, violating the one-record requirement despite passing the earlier spy test. The installed driver's deprecated update path delegates to a multiple-update operation. This observation is scoped to the recorded installation, not asserted for every Mongoose release. The stopped attempt is preserved. A second protocol retained this fixture as an expected rejection and added an \texttt{updateOne} positive reference; the behavioral assertions themselves were unchanged. All 23 control expectations then matched (eight positive cases and fifteen expected rejections), including positive \texttt{findOneAndUpdate} controls and negative deletion, update and lookup cases.
+
+\begin{table}[t]
+\centering\small
+\caption{Mongoose-only passes out of six existing tasks. Both additional evaluations are post-hoc; denominators differ from Table~\ref{tab:generation}.}
+\label{tab:database}
+\begin{tabular}{lrrr}
+\toprule Evidence & Primary & Name-only & Database\\\midrule
+None & 2/6 & 3/6 & 5/6\\
+Unfiltered & 4/6 & 5/6 & 4/6\\
+Exact & 5/6 & 6/6 & 5/6\\
+Range & 4/6 & 6/6 & 5/6\\
+Oracle & 4/6 & 5/6 & 5/6\\\bottomrule
+\end{tabular}
+\end{table}
+
+All 30 candidates completed database evaluation, with 24 passes and six failures (Table~\ref{tab:database}). Three failures delete nonmatching records and three change multiple matching records. No retrieval, exact, range and oracle each achieve 5/6; unfiltered achieves 4/6. Therefore no observed Mongoose gain over no retrieval is established by these database-backed tests. They accept valid alternatives that the spies rejected and detect broad updates the spies accepted. Changes in method ranking show why the primary test contract cannot stand in for comprehensive functional correctness. We do not combine these six-task results with Express into a new headline score. Both attempts, frozen controls, image identifiers, candidate hashes and reports are retained separately from earlier evidence.
+
+\subsection{Supporting Executable Controls and Historical Pilot}
+A separate development slice covers four API families across Express and date-fns. Exact releases are Express 4.21.2/5.1.0 and date-fns 1.30.1/2.0.0/2.0.1. Provenance records distinguish a migration-page snapshot from release-tagged source/API comments and historical documentation shipped with npm packages. The migration page is not claimed to be a contemporaneous release-date archive. Compatibility labels apply only to specified calls, releases and tested inputs; they do not establish blanket document validity.
+
+Retained local observations comprise eight Express controls, 36 date-fns calendar/parsing controls and 48 formatting/comparison controls. These include expected rejections and faulty-implementation controls, not 92 independent programming tasks or generated-code successes. Time-zone and release repetitions are correlated. Comparison reference tests additionally passed 9/9 cases, and formatting reference tests passed 9/9 in each of UTC and America/New\_York, as reported by the researcher. Sources and runtime behavior support these development expectations; second-human adjudication and an independently sampled benchmark remain absent.
+
+The archived historical Gemini pilot separately reports 11/12 executable passes without retrieval and 12/12 with unfiltered BM25. Only 24 of the planned 60 task-condition trials were completed; exact, range and oracle generation conditions are missing. Provider project/key configuration changed during collection amid API errors. Consequently, these observations do not establish a causal generation benefit or range-gating effectiveness. No additional model call was made for the robustness study. The pilot is not pooled with trusted controls or the retrieval results.
+
+\subsection{Official Retrieval-Component Reproduction}
+We additionally executed DocPrompting's official two-stage Elasticsearch BM25 pipeline on its original tldr development and test inputs, at upstream revision \texttt{b7e0e62}. The dedicated CPU environment used Elasticsearch 7.17.9, a 1 GiB Java heap, and Python 3.11.11; these are documented reconstruction choices, not verified original publication versions. The host had an Intel i7-7600U and 7.9 GiB RAM, with approximately 3.77 GiB allocated to Docker. Indexing produced 1,927 command manuals and 439,064 paragraphs. All 1,845 development and 928 test queries completed, yielding respectively 9,225 and 4,640 second-stage records with no empty rankings.
+
+Table~\ref{tab:reproduction} compares the official first-stage command-hit evaluator with the published development retrieval figures \cite{docprompting}. The evaluator uses substring membership of the gold command within retrieved IDs; exact command equality is reported separately as sensitivity analysis. Agreement is close at $k=1,5,10$, while the $+4.11$-point discrepancy at $k=20$ remains unexplained. We do not attribute it to an environment difference without evidence or claim exact numerical replication. A subsequent offline audit verified released seed/oracle bytes, row alignment and agreement with the upstream evaluator. Only one development row had a correct-command boundary tie at 20, giving a conservative 66.07\% lower bound for identified ties. Keeping the first row per question ID or query text yielded 66.14\% or 66.89\%, respectively. These diagnostics do not explain the published 62.01\% and do not replace the primary results. The test split yields upstream Hit@1/5/10/20 of 32.22/50.54/58.41/65.41\%; these are not compared to the paper's development figures.
+
+\begin{table}[t]
+\centering\small
+\caption{Official tldr development retrieval comparison (\%). Published values: DocPrompting Table 4. Exact equality is a separate diagnostic.}
+\label{tab:reproduction}
+\begin{tabular}{rrrr}
+\toprule $k$ & Published & Upstream metric & Exact equality\\\midrule
+1 & 32.81 & 32.79 & 31.60\\
+5 & 51.73 & 51.71 & 50.84\\
+10 & 59.86 & 59.78 & 58.86\\
+20 & 62.01 & 66.12 & 65.20\\\bottomrule
+\end{tabular}
+\end{table}
+
+This is an executed retrieval-component reproduction with a documented quantitative comparison. Paragraph-retrieval completion is not a validated paragraph-recall result. The original generator and published generation scores were not reproduced: the available CPU-only, 7.9 GiB host and no-paid-compute constraint precluded a faithful training-and-generation reproduction within this study. We therefore delimit the reproduced component to official retrieval and use matched local unfiltered BM25/LSA comparisons for the npm retrieval questions. This is an alternative baseline scope, not a claim of full DocPrompting reproduction. Nor does this tldr experiment evaluate npm compatibility gates or establish their generalization. The npm six-condition comparison remains an adapted local retrieval study. The repository includes compact rankings, logs, environment/image versions and hashes under \texttt{milestone5/baseline\_reproduction}.
+
+
+\subsection{Prospectively Frozen API-Family Transfer}
+After the original study, we fixed a further protocol before observing retrieval outcomes. This convenience sample adds interval membership, inclusive daily enumeration and weekend detection from date-fns 1.30.1, 2.0.0 and 2.0.1. These families were absent from the retrieval study; date-fns had been used for unrelated development controls. It is therefore a new-family transfer check, not independently sampled unseen-library generalization. Two fixed queries per family at three releases give 18 correlated task rows, not 18 independent families. No query, label or retrieval setting was tuned after scoring.
+
+Nine verbatim JSDoc entries were acquired from the exact npm archives, verified against retained SHA-256 and npm SHA-512 integrity values. Installed JavaScript files were checked against those archives. The unchanged BM25 and LSA implementations and settings indexed the original 39 documents plus these nine entries; candidate pools contained only date-fns documents. This refits unsupervised document statistics, not model parameters from query labels. It tests transfer of the fixed retrieval procedure, not an unchanged fitted representation. A 72-expectation gate checked API/release behavior and deliberately incorrect implementations in UTC and America/New\_York; all matched. These are repeated trusted controls, not generated-code successes.
+
+A document is relevant when its family matches the query and its documented invocation is supported at the target release. Multiple documents may be relevant. Top-1 is first-result relevance; Hit@3 is any relevant document among three, and MRR@3 uses the first relevant rank. Applicability bounds are evaluated only at the three tested releases, with no claim about intervening versions. This differs from the original single-gold-ID evaluation, so results are not pooled.
+
+\begin{table}[t]
+\centering\small
+\caption{New-family transfer: 18 correlated task rows from three families. All conditions have zero abstentions.}
+\label{tab:transfer}
+\begin{tabular}{lrrr}
+\toprule Method & Top-1 count & Hit@3 & MRR@3\\\midrule
+BM25 unfiltered & 9/18 & 83.33\% & .667\\
+BM25 exact & 15/18 & 100\% & .889\\
+BM25 range & 15/18 & 83.33\% & .833\\
+LSA unfiltered & 10/18 & 77.78\% & .667\\
+LSA exact & 14/18 & 100\% & .870\\
+LSA range & 14/18 & 77.78\% & .778\\\bottomrule
+\end{tabular}
+\end{table}
+
+Both gates improve Top-1 over unfiltered retrieval on this sample (Table~\ref{tab:transfer}), without a range advantage. For interval membership, daily enumeration and weekend detection respectively, BM25 counts change from 1/6, 2/6, 6/6 to 3/6, 6/6, 6/6 under either gate; LSA changes from 1/6, 3/6, 6/6 to 3/6, 5/6, 6/6. The stable weekend family is already at ceiling. Exact filtering has higher Hit@3 than range: cross-release entries remain separate candidates under range and can occupy multiple ranking slots. We retain these outcomes without deduplication or post-result tuning. This provides bounded transfer evidence, not a population-level generalization estimate. Protocol, authentic source snapshots, controls and all ranked outcomes are archived separately.
+
+\subsection{Threats to Validity}
+
+The six retrieval conditions ablate the presence and type of gate, with fixed candidates and queries. However, the corpus and gold documents are authored, small and used for development. The applicability intervals also determine the compatibility metric: clean 100\% Valid@1 is annotation consistency, not independently discovered runtime compatibility. The stress experiment preserves these labels as its oracle; it does not improve their validity. The three stable API families were intentionally selected to expose cross-release behavior. All tasks share this construction process and are not a random sample of npm usage.
+
+Perturbation seeds, two target releases per API, repeated clean controls and timing repetitions do not enlarge the independent task sample. Missing metadata is handled by a specific fail-closed rule, so conclusions need not apply to fallback systems. LSA is corpus-fitted, not a neural embedding baseline. The authentic development slice does not repair the main corpus's provenance or supply an independent test set. Finally, retrieval success is not executable generation success; the completed generation results measure the stated test contracts rather than comprehensive application correctness. Fixed condition order, a single model/run, six curated API families and post-hoc sensitivity analyses limit causal and population-level interpretation. Database fixtures cover only three CRUD families at two releases, reuse inspected candidates and do not establish broader generalization. Revising a reference expectation after a failed control gate is explicitly documented and does not retroactively validate the original spy oracle.
+
+\section{Conclusion}
+Compatibility constraints improve clean retrieval on this controlled npm corpus, while exact and API-range filtering tie on overall clean Top-1. Synthetic metadata stress exposes the dependency behind those gains: at the highest tested exposure both gates underperform unfiltered retrieval. Range filtering has small descriptive mean advantages under stress, without consistent seed-level dominance. Query timings establish feasibility only for this small in-memory setting. Separate pinned-release controls provide concrete evidence for selected API behaviors but do not validate a general compatibility inference system. A stronger subsequent study requires independently adjudicated authentic documentation, broader independently selected test families, repeated matched generation runs and external-baseline generation reproduction. The completed five-condition run favors exact filtering on frozen tests and ties exact with range under naming sensitivity. Subsequent database-backed checks yield equal Mongoose success for no retrieval, exact and range, and expose an incorrect historical reference expectation. The additional frozen transfer check improves Top-1 for both gates on three new API families, but exact has higher Hit@3 and range has no Top-1 advantage. The strongest supported conclusion is that metadata quality and evaluation contracts materially affect apparent retrieval benefits; range superiority and a robust downstream correctness gain are not established.
+
+\balance
+\begin{thebibliography}{99}
+\bibitem{docprompting}
+S. Zhou, U. Alon, F. F. Xu, Z. Wang, Z. Jiang, and G. Neubig, ``DocPrompting: Generating Code by Retrieving the Docs,'' in \emph{Proc. Int. Conf. Learn. Representations (ICLR)}, 2023. [Online]. Available: \url{https://openreview.net/forum?id=ZTCxT2t2Ru}.
+
+\bibitem{coderag}
+Z. Z. Wang, A. Asai, X. V. Yu, F. F. Xu, Y. Xie, G. Neubig, and D. Fried, ``CodeRAG-Bench: Can Retrieval Augment Code Generation?,'' in \emph{Findings Assoc. Comput. Linguistics: NAACL}, 2025, pp. 3199--3214, doi: 10.18653/v1/2025.findings-naacl.176.
+
+\bibitem{libevolution}
+S. Kuhar, W. U. Ahmad, Z. Wang, N. Jain, H. Qian, B. Ray, M. K. Ramanathan, X. Ma, and A. Deoras, ``LibEvolutionEval: A Benchmark and Study for Version-Specific Code Generation,'' in \emph{Proc. NAACL}, 2025, pp. 6826--6840, doi: 10.18653/v1/2025.naacl-long.348.
+
+\bibitem{gitchameleon}
+D. Misra, N. Islah, V. May, B. Rauby, Z. Wang, J. Gehring, A. Orvieto, M. S. Chaudhary, E. B. Muller, I. Rish, S. E. Kahou, and M. Caccia, ``GitChameleon 2.0: Evaluating AI Code Generation Against Python Library Version Incompatibilities,'' in \emph{Proc. ACL}, 2026, pp. 46792--46831, doi: 10.18653/v1/2026.acl-long.2170.
+
+\bibitem{npmchanges}
+D. Kong, J. Liu, L. Bao, and D. Lo, ``Toward Better Comprehension of Breaking Changes in the NPM Ecosystem,'' \emph{ACM Trans. Softw. Eng. Methodol.}, vol. 34, no. 4, Art. no. 111, pp. 1--23, 2025, doi: 10.1145/3702991.
+
+\bibitem{gullible}
+G. Hong, J. Kim, J. Kang, S.-H. Myaeng, and J. J. Whang, ``Why So Gullible? Enhancing the Robustness of Retrieval-Augmented Models against Counterfactual Noise,'' in \emph{Findings Assoc. Comput. Linguistics: NAACL}, 2024, pp. 2474--2495, doi: 10.18653/v1/2024.findings-naacl.159.
+
+\bibitem{express}
+Express.js, ``Upgrading to Express 5,'' [Online]. Available: \url{https://expressjs.com/en/guide/migrating-5/}. Accessed: Dec. 6, 2026.
+
+\bibitem{mongoose}
+Mongoose, ``Migrating from 6.x to 7.x,'' [Online]. Available: \url{https://mongoosejs.com/docs/7.x/docs/migrating_to_7.html}. Accessed: Dec. 6, 2026.
+
+\bibitem{router}
+React Router, ``Upgrading from v5,'' [Online]. Available: \url{https://reactrouter.com/docs/en/v6/upgrading/v5}. Accessed: Dec. 6, 2026.
+
+\end{thebibliography}
+\end{document}
